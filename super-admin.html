@@ -302,9 +302,19 @@ function regionKind(value){
 }
 async function loadWilayah(){
  if(wilayahLoaded)return true;
- const {data,error}=await db.from('wilayah').select('id,nama,jenis,parent_id').order('nama').limit(10000);
- if(error){console.error('Gagal memuat wilayah:',error);return false}
- cachedWilayah=data||[];wilayahLoaded=true;return true;
+ // Supabase REST umumnya membatasi hasil per permintaan (sering 1.000 baris).
+ // Ambil bertahap agar seluruh 7.837 wilayah ikut termuat, bukan hanya halaman pertama.
+ const pageSize=1000;let all=[];
+ for(let from=0;from<10000;from+=pageSize){
+  const to=from+pageSize-1;
+  const {data,error}=await db.from('wilayah').select('id,nama,jenis,parent_id').order('nama').range(from,to);
+  if(error){console.error('Gagal memuat wilayah:',error);return false}
+  const batch=data||[];all=all.concat(batch);
+  if(batch.length<pageSize)break;
+ }
+ cachedWilayah=all;wilayahLoaded=true;
+ console.info('Wilayah berhasil dimuat:',cachedWilayah.length);
+ return true;
 }
 function fillRegionSelect(selectId,items,placeholder,selected=''){
  const sel=$(selectId);
@@ -363,12 +373,13 @@ function renderMasjid(rows){
   <td><button class="action-btn" data-edit-masjid="${r.id}">Edit</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Tidak ada data yang cocok.</td></tr>';
  document.querySelectorAll('[data-edit-masjid]').forEach(b=>b.addEventListener('click',()=>openMasjidModal(Number(b.dataset.editMasjid))))
 }
-function openMasjidModal(id=null){
+async function openMasjidModal(id=null){
  $('masjidForm').reset();$('masjidId').value='';$('masjidFotoUrl').value='';$('mFotoPreview').style.display='none';$('mFotoPreview').removeAttribute('src');$('masjidFormMessage').classList.add('hidden');
  const row=id?cachedMasjid.find(r=>r.id===id):null;
  $('masjidModalTitle').textContent=row?'Edit Data Masjid':'Tambah Masjid';
  if(row){$('masjidId').value=row.id;$('mNama').value=row.nama||'';$('mAlamat').value=row.alamat||'';$('mMaps').value=row.maps_url||'';$('mInstagram').value=row.instagram_url||'';$('mStatus').value=row.status||'aktif';$('masjidFotoUrl').value=row.foto_url||'';if(row.foto_url){$('mFotoPreview').src=row.foto_url;$('mFotoPreview').style.display='block'}}
- $('masjidModal').classList.add('show')
+ $('masjidModal').classList.add('show');
+ await setupMasjidRegion(row?.wilayah_id||null);
 }
 function closeMasjidModal(){$('masjidModal').classList.remove('show')}
 $('addMasjidBtn').addEventListener('click',()=>openMasjidModal());
