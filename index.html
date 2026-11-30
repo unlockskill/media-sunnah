@@ -37,6 +37,9 @@
     .empty-state{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center}.empty-icon{font-size:28px;margin-bottom:10px}.empty-state p{color:var(--muted);font-size:14px;line-height:1.7}.coming-soon{display:inline-block;border:1px solid #6d5a34;color:var(--gold-light);border-radius:20px;padding:7px 12px;font-size:12px;margin-top:8px}
     .kajian-label{color:var(--gold-light);font-size:15px;margin:20px 0 10px}.city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.city-button,.day-button,.time-button{border:1px solid #34415a;background:#17233b;color:#e2e8f0;border-radius:10px;padding:12px 8px;font-size:13px;font-weight:600;transition:background .2s,border-color .2s}.city-button{min-height:56px}.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.city-button:hover,.day-button:hover,.time-button:hover{border-color:var(--gold)}.city-button.selected,.day-button.selected,.time-button.selected{background:var(--gold);color:#172033;border-color:var(--gold)}.kajian-total{margin:16px 0 12px;padding:12px 16px;background:#17243a;border:1px solid #d6bd7a;border-radius:10px;color:var(--gold-light);font-size:15px;font-weight:700}
     #kajian-mosque-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px;align-items:stretch}.mosque-akhwat{display:inline-block;margin:0 0 12px;padding:8px 11px;color:#fff;background:#991b1b;border:2px solid #ef4444;border-radius:7px;font-size:13px;font-weight:900;letter-spacing:.4px;line-height:1.4;text-transform:uppercase;box-shadow:0 0 0 1px rgba(239,68,68,.18)}.mosque-card{position:relative;min-width:0;overflow:hidden;background:var(--panel);border:1px solid #34415a;border-radius:16px;box-shadow:0 5px 16px rgba(0,0,0,.2)}.mosque-photo{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:#1a2740}.mosque-card-body{padding:14px 14px 38px}.kajian-origin-dot{position:absolute;right:13px;bottom:13px;width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 2px rgba(0,0,0,.18)}.kajian-origin-dot.super-admin{background:#22c55e}.kajian-origin-dot.kontributor{background:#eab308}.kajian-origin-dot.admin{background:#3b82f6}.mosque-name{margin:0 0 8px;color:var(--gold-light);font-size:18px;line-height:1.4}.mosque-address{margin:0 0 14px;color:#aebbd0;font-size:12px;line-height:1.6}.mosque-ustadz{margin:0 0 5px;color:#f1f5f9;font-size:15px;line-height:1.6}.mosque-ustadz strong{color:var(--gold-light)}.mosque-material{margin:0 0 14px;color:#e2e8f0;font-size:14px;line-height:1.7}.mosque-week{display:inline-block;margin:0 0 12px;padding:7px 10px;color:#fee2e2;background:var(--danger);border:1px solid #ef4444;border-radius:7px;font-size:12px;font-weight:800;line-height:1.5}.mosque-schedule{display:inline-block;margin:0 0 14px;padding:7px 10px;color:var(--gold-light);background:#1c2942;border:1px solid #34415a;border-radius:8px;font-size:12px;font-weight:600}.mosque-socials{display:flex;align-items:center;gap:10px;margin-top:8px}.mosque-socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #34415a;border-radius:9px;color:var(--gold-light);background:#1c2942;text-decoration:none;font-size:18px}.mosque-socials a:hover{background:var(--gold);color:#172033}
+    .mosque-card{cursor:pointer;transition:transform .16s ease,border-color .16s ease}.mosque-card:hover{transform:translateY(-2px);border-color:#7183a3}.mosque-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .kajian-detail-modal{position:fixed;inset:0;z-index:2500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,16,.86)}.kajian-detail-modal.open{display:flex}.kajian-detail-box{width:min(100%,760px);max-height:92vh;overflow:auto;background:#111a2c;border:1px solid #465675;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}.kajian-detail-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#111a2c;border-bottom:1px solid #34415a}.kajian-detail-head strong{color:var(--gold-light)}.kajian-detail-close{width:38px;height:38px;border:1px solid #465675;border-radius:10px;background:#1c2942;color:#fff;font-size:22px;cursor:pointer}.kajian-detail-poster-wrap{display:flex;justify-content:center;align-items:center;padding:12px;background:#080d1a}.kajian-detail-poster{display:block;width:100%;max-height:72vh;object-fit:contain}.kajian-detail-content{padding:17px}.kajian-detail-content h2{margin:0 0 12px;color:var(--gold-light);font-size:21px;line-height:1.4}.kajian-detail-content p{margin:8px 0;color:#dbe4f2;font-size:14px;line-height:1.65}.kajian-detail-label{color:#9eacc2}.kajian-detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.kajian-detail-actions a{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #465675;border-radius:9px;background:#1c2942;color:var(--gold-light);text-decoration:none;font-size:13px;font-weight:700}
+    @media(max-width:520px){.kajian-detail-modal{padding:8px}.kajian-detail-box{max-height:96vh;border-radius:14px}.kajian-detail-poster{max-height:65vh}.kajian-detail-content{padding:14px}}
     .donation-layout{display:grid;grid-template-columns:1fr;gap:15px}.form-card{background:#f8fafc;color:#172033;border-radius:16px;padding:18px;border:1px solid #dbe3ee}.form-card h3{margin:0 0 6px;font-size:20px}.form-card .sub{margin:0 0 20px;color:#64748b;font-size:13px;line-height:1.6}.field-label{display:block;font-weight:700;font-size:13px;margin:17px 0 9px;color:#334155}.amount-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.amount-btn{border:1px solid #dbe3ee;background:white;color:#334155;border-radius:10px;padding:14px 6px;font-weight:700}.amount-btn.selected{background:var(--blue);border-color:var(--blue);color:white}.custom-amount,.donor-input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px;background:white;color:#172033}.payment-option{display:flex;align-items:center;gap:12px;border:1px solid #dbe3ee;background:white;border-radius:12px;padding:14px;margin-top:9px;cursor:pointer}.payment-option.selected{border:2px solid var(--blue);padding:13px}.payment-option input{accent-color:var(--blue)}.payment-option strong{display:block;font-size:14px}.payment-option small{display:block;color:#64748b;font-size:11px;line-height:1.5;margin-top:4px}.donor-panel{border:1px solid #dbe3ee;border-radius:12px;padding:14px;margin-top:18px}.donor-panel h4{margin:0 0 8px}.donor-panel .field-label{margin-top:12px}.donate-submit{margin-top:18px;width:100%;background:var(--blue);color:white;border:0;border-radius:11px;padding:15px;font-size:15px;font-weight:800;box-shadow:0 5px 14px rgba(41,73,172,.18)}.payment-message{margin-top:14px;padding:13px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6}.payment-message img{display:block;max-width:min(100%,280px);height:auto;margin:12px auto;background:white}.payment-note{color:var(--muted);font-size:12px;line-height:1.7}
     .works-panel{display:flex;align-items:flex-start;gap:18px;padding:22px;background:linear-gradient(145deg,#17243a,#101629);border:1px solid #34415a;border-radius:18px}.works-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:14px;background:#263653;font-size:29px}.works-content{min-width:0}.works-content h3{margin:2px 0 9px;color:var(--gold-light);font-size:20px}.works-content p{margin:0 0 18px;color:#cbd5e1;font-size:14px;line-height:1.8}.works-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
     .account-panel{background:var(--panel);border:1px solid #34415a;border-radius:16px;padding:22px}.account-panel h3{margin-top:0;color:var(--gold-light)}.account-panel p{color:var(--muted);line-height:1.7}.site-footer{text-align:center;color:#738198;font-size:12px;margin-top:32px;line-height:1.8;padding-top:20px;border-top:1px solid var(--border)}
@@ -356,6 +359,12 @@ body.donation-view .prayer-shell {
   </div>
 </div>
 
+<div class="kajian-detail-modal" id="kajian-detail-modal" role="dialog" aria-modal="true" aria-labelledby="kajian-detail-title" onclick="if(event.target===this)closeKajianDetail()">
+  <div class="kajian-detail-box">
+    <div class="kajian-detail-head"><strong>Detail Kajian</strong><button class="kajian-detail-close" type="button" onclick="closeKajianDetail()" aria-label="Tutup detail">×</button></div>
+    <div id="kajian-detail-body"></div>
+  </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // Untuk mengaktifkan QRIS, pengelola harus menyediakan gambar/URL QRIS resmi.
@@ -926,6 +935,8 @@ function showPage(page) {
   }
 
   
+let kajianDetailResults = [];
+
 function renderKajianCards() {
   const wadah = document.getElementById("kajian-mosque-list");
   const totalEl = document.getElementById("kajian-total");
@@ -947,6 +958,7 @@ function renderKajianCards() {
       (!selectedKajianTime || m.waktu === selectedKajianTime);
   });
 
+  kajianDetailResults = hasil;
   totalEl.hidden = false;
   totalEl.textContent = `Total kartu kajian: ${hasil.length}`;
 
@@ -975,7 +987,7 @@ function renderKajianCards() {
       .trim();
 
     return `
-      <article class="mosque-card">
+      <article class="mosque-card" role="button" tabindex="0" aria-label="Lihat detail kajian ${escapeHTML(m.nama)}" onclick="openKajianDetail(${hasil.indexOf(m)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKajianDetail(${hasil.indexOf(m)})}">
         <img
           class="mosque-photo"
           src="${escapeHTML(m.poster || m.foto || DEFAULT_KAJIAN_IMAGE)}"
@@ -1074,6 +1086,38 @@ function renderKajianCards() {
       </article>`;
   }).join("");
 }
+
+  function openKajianDetail(index){
+    const m=kajianDetailResults[index];
+    if(!m)return;
+    const poster=m.poster||m.foto||DEFAULT_KAJIAN_IMAGE;
+    const waktu=m.jam||(m.waktu?m.waktu+"–Selesai":"Waktu belum dicantumkan");
+    const pekan=m.pekan||"Semua Pekan";
+    const title=m.materi||m.nama||"Kajian";
+    const body=document.getElementById("kajian-detail-body");
+    body.innerHTML=`
+      <div class="kajian-detail-poster-wrap"><img class="kajian-detail-poster" src="${escapeHTML(poster)}" alt="Poster ${escapeHTML(m.nama)}" onerror="this.onerror=null;this.src='${escapeHTML(DEFAULT_KAJIAN_IMAGE)}'"></div>
+      <div class="kajian-detail-content">
+        <h2 id="kajian-detail-title">${escapeHTML(title)}</h2>
+        ${m.khususAkhwat?'<p><strong style="color:#fca5a5">KHUSUS AKHWAT</strong></p>':''}
+        <p><span class="kajian-detail-label">Masjid:</span> <strong>${escapeHTML(m.nama)}</strong></p>
+        <p><span class="kajian-detail-label">Alamat:</span> ${escapeHTML(m.alamat||"Belum dicantumkan")}</p>
+        <p><span class="kajian-detail-label">Ustadz:</span> ${escapeHTML(m.ustadz||"Belum dicantumkan")}</p>
+        <p><span class="kajian-detail-label">Materi:</span> ${escapeHTML(m.materi||"Belum dicantumkan")}</p>
+        <p><span class="kajian-detail-label">Hari:</span> ${escapeHTML(m.hari||"Belum ditentukan")}</p>
+        <p><span class="kajian-detail-label">Pekan:</span> ${escapeHTML(pekan)}</p>
+        <p><span class="kajian-detail-label">Waktu:</span> ${escapeHTML(waktu)}</p>
+        ${m.maps||m.instagram?`<div class="kajian-detail-actions">${m.maps?`<a href="${escapeHTML(m.maps)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>`:""}${m.instagram?`<a href="${escapeHTML(m.instagram)}" target="_blank" rel="noopener noreferrer">◎ Instagram</a>`:""}</div>`:""}
+      </div>`;
+    document.getElementById("kajian-detail-modal").classList.add("open");
+    document.body.style.overflow="hidden";
+  }
+  function closeKajianDetail(){
+    const modal=document.getElementById("kajian-detail-modal");
+    if(modal)modal.classList.remove("open");
+    document.body.style.overflow="";
+  }
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeKajianDetail()});
 
   function rupiah(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);}
   function chooseAmount(amount,button){donationAmount=amount;document.querySelectorAll(".amount-btn").forEach(b=>b.classList.toggle("selected",b===button));document.getElementById("custom-amount").value="";document.getElementById("donation-total").textContent=rupiah(donationAmount);}
