@@ -47,6 +47,13 @@
   <input type="hidden" id="masjidId"><input type="hidden" id="masjidFotoUrl">
   <label for="mNama">Nama Masjid</label><input class="form-control" id="mNama" required placeholder="Nama masjid">
   <label for="mAlamat">Alamat Lengkap</label><textarea class="form-control" id="mAlamat" rows="3" placeholder="Alamat lengkap masjid" style="resize:vertical"></textarea>
+  <label>Wilayah Masjid</label>
+  <div class="form-grid" style="gap:0 10px">
+   <div><select class="form-control" id="mProvinsi"><option value="">Pilih provinsi</option></select></div>
+   <div><select class="form-control" id="mKota" disabled><option value="">Pilih kabupaten/kota</option></select></div>
+   <div class="full"><select class="form-control" id="mKecamatan" disabled><option value="">Pilih kecamatan</option></select></div>
+  </div>
+  <div class="image-help">Pilih provinsi, lalu kabupaten/kota, kemudian kecamatan. Wilayah ini digunakan untuk filter kajian di website.</div>
   <label for="mMaps">Link Google Maps</label><input class="form-control" id="mMaps" type="url" placeholder="https://maps.google.com/...">
   <label for="mInstagram">Link Instagram Masjid</label><input class="form-control" id="mInstagram" type="url" placeholder="https://instagram.com/...">
 <label for="mFoto">Foto Masjid</label><input class="form-control" id="mFoto" type="file" accept="image/jpeg,image/png,image/webp">
@@ -284,9 +291,64 @@ $('jadwalForm').addEventListener('submit',async e=>{
  closeJadwalModal();await loadJadwal();await loadOverview()
 });
 let cachedMasjid=[];
+let cachedWilayah=[];
+let wilayahLoaded=false;
+function regionKind(value){
+ const v=String(value||'').toLowerCase();
+ if(v.includes('prov'))return 'provinsi';
+ if(v.includes('kab')||v.includes('kota'))return 'kota';
+ if(v.includes('kec'))return 'kecamatan';
+ return 'lain';
+}
+async function loadWilayah(){
+ if(wilayahLoaded)return true;
+ const {data,error}=await db.from('wilayah').select('id,nama,jenis,parent_id').order('nama').limit(10000);
+ if(error){console.error('Gagal memuat wilayah:',error);return false}
+ cachedWilayah=data||[];wilayahLoaded=true;return true;
+}
+function fillRegionSelect(selectId,items,placeholder,selected=''){
+ const sel=$(selectId);
+ sel.innerHTML=`<option value="">${placeholder}</option>`+items.map(w=>`<option value="${w.id}">${escapeHtml(w.nama)}</option>`).join('');
+ sel.disabled=!items.length;
+ if(selected!==''&&selected!==null&&selected!==undefined)sel.value=String(selected);
+}
+function regionChildren(parentId,kind){
+ return cachedWilayah.filter(w=>String(w.parent_id)===String(parentId)&&regionKind(w.jenis)===kind);
+}
+async function setupMasjidRegion(selectedId=null){
+ const ok=await loadWilayah();
+ if(!ok){fillRegionSelect('mProvinsi',[],'Gagal memuat provinsi');fillRegionSelect('mKota',[],'Pilih kabupaten/kota');fillRegionSelect('mKecamatan',[],'Pilih kecamatan');return}
+ const provinces=cachedWilayah.filter(w=>regionKind(w.jenis)==='provinsi');
+ fillRegionSelect('mProvinsi',provinces,'Pilih provinsi');
+ fillRegionSelect('mKota',[],'Pilih kabupaten/kota');
+ fillRegionSelect('mKecamatan',[],'Pilih kecamatan');
+ if(!selectedId)return;
+ const selected=cachedWilayah.find(w=>String(w.id)===String(selectedId));
+ if(!selected)return;
+ let city=null,province=null,district=null;
+ if(regionKind(selected.jenis)==='kecamatan'){
+  district=selected;city=cachedWilayah.find(w=>String(w.id)===String(selected.parent_id));
+  province=city?cachedWilayah.find(w=>String(w.id)===String(city.parent_id)):null;
+ }else if(regionKind(selected.jenis)==='kota'){
+  city=selected;province=cachedWilayah.find(w=>String(w.id)===String(city.parent_id));
+ }else if(regionKind(selected.jenis)==='provinsi'){province=selected}
+ if(province){
+  $('mProvinsi').value=String(province.id);
+  fillRegionSelect('mKota',regionChildren(province.id,'kota'),'Pilih kabupaten/kota',city?.id||'');
+  if(city)fillRegionSelect('mKecamatan',regionChildren(city.id,'kecamatan'),'Pilih kecamatan',district?.id||'');
+ }
+}
+$('mProvinsi').addEventListener('change',()=>{
+ fillRegionSelect('mKota',regionChildren($('mProvinsi').value,'kota'),'Pilih kabupaten/kota');
+ fillRegionSelect('mKecamatan',[],'Pilih kecamatan');
+});
+$('mKota').addEventListener('change',()=>{
+ fillRegionSelect('mKecamatan',regionChildren($('mKota').value,'kecamatan'),'Pilih kecamatan');
+});
+function selectedMasjidWilayahId(){return $('mKecamatan').value||$('mKota').value||$('mProvinsi').value||null}
 async function loadMasjid(){
  const body=$('masjidRows');body.innerHTML='<tr><td colspan="6" class="empty">Memuat data...</td></tr>';
- const {data,error}=await db.from('masjid').select('id,nama,alamat,maps_url,instagram_url,foto_url,status').order('nama').limit(1000);
+ const {data,error}=await db.from('masjid').select('id,nama,alamat,wilayah_id,maps_url,instagram_url,foto_url,status').order('nama').limit(1000);
  if(error){body.innerHTML='<tr><td colspan="6" class="empty">Gagal memuat: '+escapeHtml(error.message)+'</td></tr>';return}
  cachedMasjid=data||[];renderMasjid(cachedMasjid)
 }
@@ -317,7 +379,7 @@ $('masjidForm').addEventListener('submit',async e=>{
  const maps=$('mMaps').value.trim(),instagram=$('mInstagram').value.trim();
  let fotoUrl=$('masjidFotoUrl').value||null;
  try{if($('mFoto').files?.[0])fotoUrl=await uploadImage($('mFoto').files[0],'foto-masjid')}catch(err){const box=$('masjidFormMessage');box.textContent='Gagal mengunggah foto masjid: '+err.message;box.className='notice error';btn.disabled=false;btn.textContent='Simpan Masjid';return}
- const payload={nama:$('mNama').value.trim(),alamat:$('mAlamat').value.trim()||null,maps_url:maps||null,instagram_url:instagram||null,foto_url:fotoUrl,status:$('mStatus').value,updated_at:new Date().toISOString()};
+ const payload={nama:$('mNama').value.trim(),alamat:$('mAlamat').value.trim()||null,maps_url:maps||null,instagram_url:instagram||null,foto_url:fotoUrl,wilayah_id:selectedMasjidWilayahId(),status:$('mStatus').value,updated_at:new Date().toISOString()};
  const id=$('masjidId').value;let result;
  if(id)result=await db.from('masjid').update(payload).eq('id',Number(id));
  else{const {data:{user}}=await db.auth.getUser();payload.created_by=user?.id;result=await db.from('masjid').insert(payload)}
