@@ -848,7 +848,7 @@ function showPage(page) {
     if (target) target.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><strong>Memuat jadwal kajian...</strong><p>Mengambil data terbaru dari Media Sunnah.</p></div>';
     try {
       const [jadwal, masjid] = await Promise.all([
-        supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,jenis_kajian,poster_url,created_by&status=eq.published&order=hari.asc"),
+        supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,is_archived,jenis_kajian,poster_url,created_by&status=eq.published&is_archived=eq.false&order=hari.asc"),
         supabaseGet("masjid?select=id,nama,alamat,wilayah_id,foto_url,maps_url,instagram_url,status&status=eq.aktif")
       ]);
 
