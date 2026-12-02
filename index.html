@@ -350,6 +350,7 @@ body.donation-view .prayer-shell {
       <button class="auth-tab" id="auth-register-tab" type="button" onclick="setAuthMode('register')">Registrasi</button>
     </div>
     <form id="member-auth-form" onsubmit="submitMemberAuth(event)">
+      <input class="auth-field" id="auth-full-name" type="text" placeholder="Nama lengkap" autocomplete="name" maxlength="120" hidden>
       <input class="auth-field" id="auth-email" type="email" placeholder="Alamat email" autocomplete="email" required>
       <input class="auth-field" id="auth-password" type="password" placeholder="Password (minimal 6 karakter)" autocomplete="current-password" minlength="6" required>
       <button class="auth-submit" id="auth-submit" type="submit">Login</button>
@@ -401,7 +402,7 @@ body.donation-view .prayer-shell {
   function openAuthModal(mode="login") {
     setAuthMode(mode);
     document.getElementById("auth-modal").classList.add("open");
-    const focusTarget = mode === "update" ? "auth-password" : "auth-email";
+    const focusTarget = mode === "register" ? "auth-full-name" : mode === "update" ? "auth-password" : "auth-email";
     document.getElementById(focusTarget).focus();
   }
   function closeAuthModal() { document.getElementById("auth-modal").classList.remove("open"); }
@@ -412,6 +413,7 @@ body.donation-view .prayer-shell {
     const tabs = document.querySelector(".auth-tabs");
     const password = document.getElementById("auth-password");
     const email = document.getElementById("auth-email");
+    const fullName = document.getElementById("auth-full-name");
     const submit = document.getElementById("auth-submit");
     const forgotLink = document.getElementById("auth-forgot-link");
     const title = document.getElementById("auth-title");
@@ -420,6 +422,9 @@ body.donation-view .prayer-shell {
     tabs.hidden = authMode === "forgot" || authMode === "update";
     loginTab.classList.toggle("active", authMode === "login");
     registerTab.classList.toggle("active", authMode === "register");
+    fullName.hidden = authMode !== "register";
+    fullName.required = authMode === "register";
+    if (authMode !== "register") fullName.value = "";
     email.hidden = authMode === "update";
     email.required = authMode !== "update";
     password.hidden = authMode === "forgot";
@@ -486,6 +491,7 @@ body.donation-view .prayer-shell {
       setAuthMessage("Layanan akun belum berhasil dimuat. Muat ulang halaman dan coba lagi.");
       return;
     }
+    const fullName = document.getElementById("auth-full-name").value.trim();
     const email = document.getElementById("auth-email").value.trim();
     const password = document.getElementById("auth-password").value;
     const submit = document.getElementById("auth-submit");
@@ -505,7 +511,12 @@ body.donation-view .prayer-shell {
         setAuthMessage("Password berhasil diperbarui. Silakan gunakan password baru untuk login berikutnya.");
         setTimeout(() => { closeAuthModal(); showPage("akun"); }, 1800);
       } else if (authMode === "register") {
-        const { data, error } = await memberSupabase.auth.signUp({ email, password });
+        if (fullName.length < 2) throw new Error("Nama lengkap minimal 2 karakter.");
+        const { data, error } = await memberSupabase.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName } }
+        });
         if (error) throw error;
         if (data.session) {
           memberSession = data.session;
