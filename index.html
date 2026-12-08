@@ -596,30 +596,113 @@ body.donation-view .prayer-shell {
     updateMemberAccountUI();
     showPage("beranda");
   }
-  async function initMemberAuth() {
-    try {
-      if (!window.supabase?.createClient) throw new Error("Pustaka autentikasi belum termuat.");
-      memberSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      const { data, error } = await memberSupabase.auth.getSession();
-      if (error) throw error;
-      memberSession = data.session;
+  
+async function validateMemberSession() {
+  if (!memberSupabase) return false;
+
+  try {
+    // Ambil sesi yang tersimpan di browser
+    const { data: sessionData, error: sessionError } =
+      await memberSupabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const session = sessionData.session;
+
+    if (!session) {
+      memberSession = null;
       memberAuthReady = true;
       updateMemberAccountUI();
-      memberSupabase.auth.onAuthStateChange((event, session) => {
-        memberSession = session;
-        memberAuthReady = true;
-        updateMemberAccountUI();
-        if (event === "PASSWORD_RECOVERY") {
-          openAuthModal("update");
-          setAuthMessage("Tautan pemulihan valid. Silakan buat password baru.");
-        }
-      });
-    } catch (error) {
-      memberAuthReady = true;
-      console.error("Inisialisasi akun gagal:", error);
-      updateMemberAccountUI();
+      return false;
     }
+
+    // Validasi langsung ke server Supabase
+    const { data: userData, error: userError } =
+      await memberSupabase.auth.getUser();
+
+    // Akun sudah tidak valid atau sudah dihapus
+    if (userError || !userData.user) {
+      await memberSupabase.auth.signOut({ scope: "local" });
+
+      memberSession = null;
+      memberAuthReady = true;
+      updateMemberAccountUI();
+
+      return false;
+    }
+
+    // Akun masih valid
+    memberSession = {
+      ...session,
+      user: userData.user
+    };
+
+    memberAuthReady = true;
+    updateMemberAccountUI();
+
+    return true;
+
+  } catch (error) {
+    console.error("Validasi sesi gagal:", error);
+
+    // Jika server tidak bisa dihubungi,
+    // jangan memberikan akses berdasarkan sesi lokal saja.
+    memberSession = null;
+    memberAuthReady = true;
+    updateMemberAccountUI();
+
+    return false;
   }
+}
+
+async function initMemberAuth() {
+  try {
+    if (!window.supabase?.createClient) {
+      throw new Error("Pustaka autentikasi belum termuat.");
+    }
+
+    memberSupabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    // Pantau perubahan status autentikasi
+    memberSupabase.auth.onAuthStateChange((event, session) => {
+      memberSession = session;
+      memberAuthReady = true;
+      updateMemberAccountUI();
+
+      if (event === "PASSWORD_RECOVERY") {
+        openAuthModal("update");
+        setAuthMessage(
+          "Tautan pemulihan valid. Silakan buat password baru."
+        );
+      }
+    });
+
+    // Periksa sesi ke server saat halaman dimuat
+    await validateMemberSession();
+
+    // Periksa ulang ketika pengguna kembali membuka tab
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        validateMemberSession();
+      }
+    });
+
+    // Periksa ulang ketika halaman ditampilkan kembali
+    window.addEventListener("pageshow", () => {
+      validateMemberSession();
+    });
+
+  } catch (error) {
+    memberSession = null;
+    memberAuthReady = true;
+
+    console.error("Inisialisasi akun gagal:", error);
+    updateMemberAccountUI();
+  }
+}
 
 
   function getLocalTimeZone(){return Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta";}
