@@ -356,7 +356,7 @@ body.donation-view .prayer-shell {
         <option value="Laki-laki">Laki-laki</option>
         <option value="Perempuan">Perempuan</option>
       </select>
-      <input class="auth-field" id="auth-whatsapp" type="tel" placeholder="Nomor WhatsApp (contoh: 081234567890)" autocomplete="tel" inputmode="tel" maxlength="20" hidden>
+      <input class="auth-field" id="auth-whatsapp" type="tel" placeholder="WhatsApp internasional (contoh: +6281234567890)" autocomplete="tel" inputmode="tel" maxlength="20" hidden>
       <input class="auth-field" id="auth-email" type="email" placeholder="Alamat email" autocomplete="email" required>
       <input class="auth-field" id="auth-password" type="password" placeholder="Password (minimal 6 karakter)" autocomplete="current-password" minlength="6" required>
       <button class="auth-submit" id="auth-submit" type="submit">Login</button>
@@ -529,24 +529,41 @@ body.donation-view .prayer-shell {
         setAuthMessage("Password berhasil diperbarui. Silakan gunakan password baru untuk login berikutnya.");
         setTimeout(() => { closeAuthModal(); showPage("akun"); }, 1800);
       } else if (authMode === "register") {
-        if (fullName.length < 2) throw new Error("Nama lengkap minimal 2 karakter.");
-        if (!gender) throw new Error("Silakan pilih jenis kelamin.");
-        const normalizedWhatsapp = whatsapp.replace(/[\\s()-]/g, "");
-        if (!/^\\+?[0-9]{9,15}$/.test(normalizedWhatsapp)) {
-          throw new Error("Masukkan nomor WhatsApp yang valid (9–15 digit, boleh diawali +).");
+        const normalizedName = fullName.replace(/\s+/g, " ").trim();
+        if (normalizedName.length < 2) {
+          throw new Error("Nama lengkap minimal 2 huruf.");
         }
+        if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(normalizedName)) {
+          throw new Error("Nama hanya boleh berisi huruf alfabet A–Z dan spasi. Angka, tanda baca, dan simbol tidak diperbolehkan.");
+        }
+        if (!gender) throw new Error("Silakan pilih jenis kelamin.");
+
+        // Terima pemisah visual, lalu simpan nomor dalam format internasional E.164.
+        const normalizedWhatsapp = whatsapp.replace(/[\s()-]/g, "");
+        if (!/^\+[1-9]\d{7,14}$/.test(normalizedWhatsapp)) {
+          throw new Error("Gunakan nomor WhatsApp dengan kode negara, misalnya +6281234567890. Jangan awali nomor lokal dengan 0 setelah kode negara.");
+        }
+
+        const normalizedEmail = email.toLowerCase();
         const { data, error } = await memberSupabase.auth.signUp({
-          email,
+          email: normalizedEmail,
           password,
           options: {
             data: {
-              full_name: fullName,
+              full_name: normalizedName,
               jenis_kelamin: gender,
               nomor_whatsapp: normalizedWhatsapp
             }
           }
         });
-        if (error) throw error;
+        if (error) {
+          const detail = String(error.message || "");
+          if (detail.includes("profil_pengguna_nomor_telepon_unique") ||
+              detail.toLowerCase().includes("duplicate key")) {
+            throw new Error("Nomor WhatsApp ini sudah terdaftar. Silakan login atau gunakan nomor WhatsApp lain.");
+          }
+          throw error;
+        }
         if (data.session) {
           memberSession = data.session;
           updateMemberAccountUI();
