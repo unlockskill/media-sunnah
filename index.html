@@ -815,7 +815,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     if (target) target.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><strong>Memuat jadwal kajian...</strong><p>Mengambil data terbaru dari Media Sunnah.</p></div>';
     let tahap="jadwal_kajian";
     try {
-      const jadwal = await supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,is_archived,jenis_kajian,poster_url,created_by&status=eq.published&is_archived=eq.false&order=hari.asc");
+      const jadwal = await supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,nama_kitab,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,is_archived,jenis_kajian,poster_url,created_by&status=eq.published&is_archived=eq.false&order=hari.asc");
       const activeCountEl=document.getElementById("kajian-active-count"); if(activeCountEl) activeCountEl.textContent=String(jadwal.length);
 
       tahap="masjid";
@@ -884,6 +884,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
           foto: m.foto_url || "",
           ustadz: j.ustadz || "",
           materi: j.materi || j.nama_kajian || "",
+          kitab: j.nama_kitab || "",
           pekan: j.pekan || "Semua Pekan",
           hari: j.hari || "",
           waktu: periode || (mulaiTeks ? "Waktu kajian" : ""),
@@ -987,7 +988,7 @@ function renderKajianCards() {
           </p>
 
           <p class="mosque-material">
-            Materi: ${escapeHTML(materiBersih)}
+            ${escapeHTML(materiBersih)}\n          ${m.kitab ? `<p class="mosque-material">Kitab: ${escapeHTML(m.kitab)}</p>` : ""}
           </p>
 
           ${
@@ -1078,7 +1079,8 @@ function renderKajianCards() {
         <p><span class="kajian-detail-label">Masjid:</span> <strong>${escapeHTML(m.nama)}${m.kelurahan ? " - " + escapeHTML(m.kelurahan) : ""}</strong></p>
         <p><span class="kajian-detail-label">Alamat:</span> ${escapeHTML(m.alamat||"Belum dicantumkan")}</p>
         <p><span class="kajian-detail-label">Ustadz:</span> ${escapeHTML(m.ustadz||"Belum dicantumkan")}</p>
-        <p><span class="kajian-detail-label">Materi:</span> ${escapeHTML(m.materi||"Belum dicantumkan")}</p>
+        <p>${escapeHTML(m.materi||"Belum dicantumkan")}</p>
+        ${m.kitab ? `<p><span class="kajian-detail-label">Kitab:</span> ${escapeHTML(m.kitab)}</p>` : ""}
         <p><span class="kajian-detail-label">Hari:</span> ${escapeHTML(m.hari||"Belum ditentukan")}</p>
         <p><span class="kajian-detail-label">Pekan:</span> ${escapeHTML(pekan)}</p>
         <p><span class="kajian-detail-label">Waktu:</span> ${escapeHTML(waktu)}</p>
@@ -1178,7 +1180,7 @@ function renderKajianCards() {
     const el=document.getElementById("home-kajian-highlight");
     if(!el)return;
     if(!daftarMasjidKajian.length){el.innerHTML='<strong>Belum ada kajian aktif yang dapat ditampilkan.</strong>';return;}
-    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
+    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.kitab?" · Kitab: "+escapeHTML(m.kitab):""}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
   }  renderBlogContent();
 
   initMemberAuth();
