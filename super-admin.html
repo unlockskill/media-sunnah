@@ -53,7 +53,8 @@
    <div><select class="form-control" id="mKota" disabled><option value="">Pilih kabupaten/kota</option></select></div>
    <div class="full"><select class="form-control" id="mKecamatan" disabled><option value="">Pilih kecamatan</option></select></div>
   </div>
-  <div class="image-help">Pilih provinsi, lalu kabupaten/kota, kemudian kecamatan. Wilayah ini digunakan untuk filter kajian di website.</div>
+  <label for="mKelurahan">Kelurahan</label><input class="form-control" id="mKelurahan" type="text" maxlength="120" placeholder="Contoh: Pondok Benda, Bambu Apus, Sawah Baru">
+  <div class="image-help">Pilih provinsi, lalu kabupaten/kota, kemudian kecamatan. Kelurahan diisi manual. Wilayah ini digunakan untuk filter kajian di website.</div>
   <label for="mMaps">Link Google Maps</label><input class="form-control" id="mMaps" type="url" placeholder="https://maps.google.com/...">
   <label for="mInstagram">Link Instagram Masjid</label><input class="form-control" id="mInstagram" type="url" placeholder="https://instagram.com/...">
 <label for="mFoto">Foto Masjid</label><input class="form-control" id="mFoto" type="file" accept="image/jpeg,image/png,image/webp">
@@ -92,6 +93,8 @@
    <button class="active" data-view="overview"><span class="ico">▦</span>Ringkasan</button>
    <button data-view="jadwal"><span class="ico">◷</span>Manajemen Kajian</button>
    <button data-view="masjid"><span class="ico">⌂</span>Manajemen Masjid</button>
+   <button data-view="blog"><span class="ico">▤</span>Management Blog</button>
+   <button data-view="faedah"><span class="ico">✦</span>Management Faedah</button>
    <button data-view="poster"><span class="ico">▧</span>Manajemen Poster</button>
    <button data-view="wilayah"><span class="ico">◎</span>Manajemen Wilayah</button>
    <button data-view="pengajuan"><span class="ico">☷</span>Pengajuan Kajian</button>
