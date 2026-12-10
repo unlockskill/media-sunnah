@@ -819,7 +819,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
       const activeCountEl=document.getElementById("kajian-active-count"); if(activeCountEl) activeCountEl.textContent=String(jadwal.length);
 
       tahap="masjid";
-      const masjid = await supabaseGet("masjid?select=id,nama,alamat,wilayah_id,foto_url,maps_url,instagram_url,status&status=eq.aktif");
+      const masjid = await supabaseGet("masjid?select=id,nama,kelurahan,alamat,wilayah_id,foto_url,maps_url,instagram_url,status&status=eq.aktif");
       // Muat wilayah masjid beserta seluruh induknya agar masjid yang tersimpan
       // pada level kecamatan tetap bisa difilter berdasarkan kabupaten/kota.
       const wilayahById = new Map();
@@ -854,13 +854,10 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
         if (!m) return null;
         let w = wilayahById.get(String(m.wilayah_id));
         let kota = "";
-        let kelurahan = "";
+        let kelurahan = m.kelurahan || "";
         let penelusuranWilayah = w;
         for (let tingkat = 0; penelusuranWilayah && tingkat < 5; tingkat++) {
           const jenis = String(penelusuranWilayah.jenis || "").toLowerCase();
-          if (!kelurahan && /kelurahan|desa/.test(jenis)) {
-            kelurahan = penelusuranWilayah.nama || "";
-          }
           if (/kabupaten|kota/.test(jenis)) {
             kota = kotaKeyFromName(penelusuranWilayah.nama);
             break;
