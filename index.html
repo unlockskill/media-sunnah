@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d1a">
-  <meta name="description" content="Dakwah Sunnah — informasi jadwal kajian, komunitas Muslim, dan UMKM. Ikuti kajian berdasarkan wilayah, hari, dan waktu.">
-  <title>Dakwah Sunnah — Media Sunnah</title>
+  <meta name="description" content="Media Sunnah — informasi jadwal kajian, blog Islam, kitab, dan komunitas Muslim. Ikuti kajian berdasarkan wilayah, hari, dan waktu.">
+  <title>Media Sunnah (MS)</title>
   <style>
     :root{--bg:#080d1a;--panel:#111a2c;--panel-light:#17243a;--border:#293750;--text:#f1f5f9;--muted:#9caac0;--gold:#d6b56d;--gold-light:#f1dca3;--blue:#2949ac;--danger:#7f1d1d}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:24px}
@@ -121,31 +121,99 @@ body.donation-view .prayer-shell {
   
     /* Pastikan elemen tersembunyi pada modal akun benar-benar tidak tampil. */
     #auth-modal [hidden] { display: none !important; }
+  
+    .blog-slider{margin:0 0 26px;padding:0;background:transparent;border:0;min-height:0}
+.blog-mosaic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;min-height:440px}
+.blog-mosaic-feature{position:relative;min-height:440px;overflow:hidden;border:0;border-radius:14px;padding:0;text-align:left;cursor:pointer;background:#17243a;color:#fff}
+.blog-mosaic-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.blog-mosaic-tile{position:relative;display:flex;align-items:flex-end;min-width:0;min-height:0;overflow:hidden;border:0;border-radius:12px;padding:0;text-align:left;cursor:pointer;background:#17243a;color:#fff}
+.blog-mosaic-feature img,.blog-mosaic-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.blog-mosaic-feature:hover img,.blog-mosaic-tile:hover img{transform:scale(1.035)}
+.blog-mosaic-feature:after,.blog-mosaic-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,18,.08) 20%,rgba(4,8,18,.86) 100%)}
+.blog-mosaic-copy{position:relative;z-index:1;padding:20px;width:100%}
+.blog-mosaic-feature .blog-mosaic-copy h2{font-size:clamp(21px,2.4vw,31px);line-height:1.2;color:#fff;margin:12px 0 8px}
+.blog-mosaic-tile .blog-mosaic-copy{padding:14px}
+.blog-mosaic-tile .blog-mosaic-copy h3{font-size:clamp(14px,1.2vw,19px);line-height:1.35;color:#fff;margin:8px 0 0}
+.blog-category{display:inline-block;background:#1d6de5;color:#fff;padding:6px 10px;border-radius:5px;font-size:12px;font-weight:700}
+.blog-date{display:block;color:#f1f5f9;font-size:12px;margin-top:10px}
+.blog-excerpt{color:#f1f5f9;font-size:13px;line-height:1.5;margin:0}
+.blog-slider-controls{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:10px}
+.blog-slider-controls button{border:1px solid #465675;background:#17233b;color:#f1dca3;border-radius:8px;padding:6px 14px;font-size:22px}
+.content-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.content-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+.content-card h3{margin:0 0 8px;color:var(--gold-light);font-size:16px}
+.content-card p{color:#cbd5e1;font-size:13px;line-height:1.7;margin:0}
+.blog-article-card{padding:0;overflow:hidden}
+.blog-article-link{display:block;height:100%;color:inherit;text-decoration:none}
+.blog-card-image{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#233452,#111827);overflow:hidden}
+.blog-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.blog-article-link:hover .blog-card-image img{transform:scale(1.04)}
+.blog-card-body{padding:14px}
+.blog-card-body h3{margin:9px 0 8px;color:var(--gold-light);font-size:17px;line-height:1.35}
+.blog-card-body p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.65}
+.advice-card{padding:16px}
+.kajian-active-count{display:flex;align-items:baseline;gap:10px;padding:14px 17px;background:#17243a;border:1px solid var(--gold);border-radius:12px;margin-bottom:16px}
+.kajian-active-count span{font-size:34px;font-weight:900;color:var(--gold-light)}
+.kajian-active-count small{font-size:14px;color:#cbd5e1;font-weight:700}
+.location-control[hidden]{display:none!important}
+body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none!important}
+.prayer-shell[hidden],.clock-card[hidden]{display:none!important}
+@media(max-width:760px){.blog-mosaic{grid-template-columns:1fr;min-height:0}.blog-mosaic-feature{min-height:300px}.blog-mosaic-side{grid-template-rows:repeat(2,170px)}.blog-mosaic-tile .blog-mosaic-copy h3{font-size:15px}}
+@media(max-width:480px){.blog-mosaic-feature{min-height:250px}.blog-mosaic-copy{padding:14px}.blog-mosaic-feature .blog-mosaic-copy h2{font-size:21px}.blog-mosaic-side{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,140px);gap:7px}.blog-mosaic-tile .blog-mosaic-copy{padding:10px}.blog-mosaic-tile .blog-mosaic-copy h3{font-size:13px}.blog-category{font-size:10px;padding:5px 7px}}
+
   </style>
 </head>
-<body>
+<body class="home-view">
 <header class="site-header">
   <div class="header-main">
-    <a class="brand" href="#beranda" onclick="showPage('beranda');return false" aria-label="Dakwah Sunnah Beranda">
-      <span class="brand-mark">DS</span><span><span class="brand-title">Dakwah Sunnah</span><span class="brand-subtitle" style="display:block">MEDIA SUNNAH</span></span>
+    <a class="brand" href="#beranda" onclick="showPage('beranda');return false" aria-label="Media Sunnah Beranda">
+      <span class="brand-mark">MS</span><span><span class="brand-title">Media Sunnah</span><span class="brand-subtitle" style="display:block">MEDIA SUNNAH</span></span>
     </a>
     <nav class="main-nav" aria-label="Navigasi utama">
       <button class="nav-item active" onclick="showPage('beranda')" data-page="beranda">Beranda</button>
       <button class="nav-item" onclick="showPage('kajian')" data-page="kajian">Kajian</button>
-      <button class="nav-item" onclick="showPage('karya')" data-page="karya">Ebook</button>
-      <button class="nav-item" onclick="showPage('komunitas')" data-page="komunitas" data-member-only="true">Komunitas</button>
-      <button class="nav-item" onclick="showPage('umkm')" data-page="umkm" data-member-only="true">UMKM Shop</button>
-      <button class="nav-item" onclick="showPage('akun')" data-page="akun">Akun</button>
-      <button class="nav-item donate-nav" type="button" onclick="showPage('donasi')" aria-label="Buka donasi">♡ Donasi</button>
+      <button class="nav-item" onclick="showPage('blog')" data-page="blog">Blog</button>
+      <button class="nav-item" onclick="showPage('kitab')" data-page="kitab">Kitab</button>
+      <button class="nav-item" onclick="showPage('komunitas')" data-page="komunitas">Komunitas</button>
+      <button class="nav-item" onclick="showPage('umkm')" data-page="umkm">UMKM Shop</button>
+      <button class="nav-item" onclick="showPage('profile')" data-page="profile">Profile</button>
     </nav>
   </div>
 </header>
 
 <main class="container">
-  <header class="basmalah">
-    <div class="arabic" lang="ar">بسم الله الرحمن الرحيم</div>
-    <div class="basmalah-note">ILMU · AMAL · UKHUWAH</div>
-  </header>
+
+
+  <section data-content-page="beranda">
+    <div class="blog-slider" id="home-blog-slider" aria-label="Artikel Islam pilihan">
+      <div class="blog-mosaic">
+        <button type="button" class="blog-mosaic-feature" id="home-blog-feature" onclick="showPage('blog')" aria-label="Buka artikel pilihan">Memuat artikel pilihan...</button>
+        <div class="blog-mosaic-side" id="home-blog-side"></div>
+      </div>
+      <div class="blog-slider-controls">
+        <button type="button" onclick="changeBlogSlide(-1)" aria-label="Artikel sebelumnya">‹</button>
+        <span id="blog-slide-indicator">1 / 5</span>
+        <button type="button" onclick="changeBlogSlide(1)" aria-label="Artikel berikutnya">›</button>
+      </div>
+    </div>
+    <h2 class="section-title">Artikel Pilihan</h2><div class="content-card-grid" id="home-blog-list"></div>
+    <h2 class="section-title">Nasihat dan Faedah</h2><div class="content-card-grid" id="home-advice-list"></div>
+    <h2 class="section-title">Sorotan Kajian</h2><div id="home-kajian-highlight" class="empty-state">Memuat kajian aktif...</div>
+  </section>
+
+  <section class="prayer-shell" data-prayer-fixed aria-labelledby="prayer-section-title">
+    <h2 class="section-title" id="prayer-section-title">Jadwal Waktu Salat</h2>
+    <div class="prayer-heading">Jadwal resmi Kementerian Agama Republik Indonesia</div>
+    <iframe
+      id="sihat-prayer-widget"
+      src="https://sihat.kemenag.go.id/widget/jadwal?wilayah=3674&amp;tampilan=ringkas&amp;tema=gelap&amp;aksen=emas"
+      title="Jadwal Salat — SIHAT Kementerian Agama RI"
+      loading="lazy"
+      style="width:100%;max-width:100%;height:156px;border:0;display:block"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p class="prayer-note">Jadwal ditampilkan langsung dari widget resmi SIHAT Kementerian Agama RI. Wilayah awal: Kota Tangerang Selatan. Penyesuaian otomatis berdasarkan GPS akan diintegrasikan pada tahap berikutnya.</p>
+  </section>
 
   <section class="clock-card" aria-label="Jam dan lokasi">
     <div>
@@ -153,7 +221,7 @@ body.donation-view .prayer-shell {
       <div id="clock">00:00:00</div>
       <div id="date">Memuat tanggal...</div>
     </div>
-    <div class="location-control">
+    <div class="location-control" hidden>
       
 <label for="region-search">Cari kota atau kabupaten</label>
 <div class="region-search-wrap">
@@ -176,26 +244,10 @@ body.donation-view .prayer-shell {
     </div>
   </section>
 
-  <section class="prayer-shell" data-prayer-fixed>
-    <h2 class="section-title">Jadwal Waktu Salat</h2>
-    <div class="prayer-heading" id="prayer-date">Memuat jadwal salat...</div>
-    <div class="prayer-times" id="prayer-times"><div class="prayer-item" style="grid-column:1/-1">Jadwal sedang dimuat.</div></div>
-    <p class="prayer-note">Sumber data resmi: Kementerian Agama RI, Bimas Islam melalui data terbuka Sajadah. <a href="https://bimasislam.kemenag.go.id/jadwal-sholat" target="_blank" rel="noopener noreferrer">Periksa jadwal Kemenag</a>.</p>
-  </section>
 
-  <section data-content-page="beranda">
-    <div class="hero-panel">
-      <h2>Selamat Datang di Dakwah Sunnah</h2>
-      <p>Temukan jadwal kajian Islam, masjid, ustaz, dan informasi komunitas. Media Sunnah dikembangkan untuk memudahkan kaum Muslimin menemukan majelis ilmu dan aktivitas bermanfaat.</p>
-      <div class="hero-actions"><button class="primary-btn" onclick="showPage('kajian')">Cari Jadwal Kajian</button><button class="secondary-btn" onclick="showPage('donasi')">Dukung Pengembangan</button></div>
-    </div>
-    <h2 class="section-title">Kajian yang Terdata</h2>
-    <p class="activity-intro">Pilih kota pada menu Kajian untuk melihat kartu masjid, jadwal, materi, peta, dan akun media sosial yang tersedia.</p>
-    <div class="empty-state"><div class="empty-icon">✦</div><strong>Belajar ilmu agama bersama</strong><p>Data masjid dan jadwal kajian dimuat langsung dari database Media Sunnah dan akan terus diperbarui.</p><button class="primary-btn" onclick="showPage('kajian')">Lihat data kajian</button></div>
-  </section>
 
   <section data-content-page="kajian" hidden>
-    <h2 class="section-title">Jadwal Kajian</h2>
+    <div class="kajian-active-count"><span id="kajian-active-count">—</span><small>Kajian Aktif</small></div><h2 class="section-title">Jadwal Kajian</h2>
     <p class="kajian-intro">Temukan jadwal kajian berdasarkan kota, hari, dan waktu. Data yang belum tersedia tidak akan dibuat-buat.</p>
     <div class="kajian-discovery-grid">
       <div>
@@ -275,13 +327,19 @@ body.donation-view .prayer-shell {
     <div id="kajian-total" class="kajian-total" hidden></div><div id="kajian-mosque-list"></div>
   </section>
 
-  <section data-content-page="karya" hidden>
-    <h2 class="section-title">Ebook Asatidz</h2>
+  <section data-content-page="blog" hidden>
+    <h2 class="section-title">Artikel Blog</h2>
+    <p class="activity-intro">Artikel pilihan tentang akidah, ibadah, akhlak, dan adab menuntut ilmu.</p>
+    <div class="content-card-grid" id="blog-page-list"></div>
+  </section>
+
+  <section data-content-page="kitab" hidden>
+    <h2 class="section-title">Kitab dan Ebook</h2>
     <p class="activity-intro">Kumpulan ebook, risalah, dan materi ilmiah para asatidz dalam bentuk PDF. Silakan buka perpustakaan Google Drive untuk melihat dokumen yang tersedia.</p>
     <div class="works-panel">
       <div class="works-icon" aria-hidden="true">📚</div>
       <div class="works-content">
-        <h3>Perpustakaan Ebook Asatidz</h3>
+        <h3>Perpustakaan Kitab dan Ebook</h3>
         <p>Jelajahi kumpulan tulisan dan dokumen PDF yang telah dihimpun. Pilih ebook di Google Drive untuk membaca atau mengunduhnya sesuai izin akses yang tersedia.</p>
         <a class="primary-btn works-link" href="https://drive.google.com/drive/u/0/mobile/folders/1ZOE11pKfjZFviyzcUV7X9DYFyKczpFkR" target="_blank" rel="noopener noreferrer">📖 Buka Kumpulan Ebook</a>
       </div>
@@ -296,48 +354,13 @@ body.donation-view .prayer-shell {
     <h2 class="section-title">UMKM Shop</h2><p class="activity-intro">Direktori usaha dan produk UMKM Muslim.</p><div class="empty-state"><div class="empty-icon">▣</div><strong>Dukung UMKM Muslim</strong><p>Produk, profil usaha, lokasi, dan kontak penjual akan ditambahkan setelah data mitra tersedia.</p><span class="coming-soon">Dalam pengembangan</span></div>
   </section>
 
-  <section data-content-page="donasi" hidden>
-    <h2 class="section-title">Donasi Pengembangan</h2><p class="activity-intro">Dukungan donasi digunakan untuk membantu pengembangan dan pemeliharaan Media Sunnah. Pastikan penerima dan informasi pembayaran ditampilkan secara jelas.</p>
-    <div class="donation-layout">
-      <div class="form-card">
-        <h3>Konfirmasi & Pembayaran Donasi</h3><p class="sub">Periksa nominal, metode pembayaran, dan data diri sebelum melanjutkan.</p>
-        <label class="field-label">Jumlah Donasi (IDR)</label>
-        <div class="amount-grid" id="amount-grid">
-          <button class="amount-btn" data-amount="25000" type="button" onclick="chooseAmount(25000,this)">Rp 25.000</button><button class="amount-btn" data-amount="50000" type="button" onclick="chooseAmount(50000,this)">Rp 50.000</button><button class="amount-btn selected" data-amount="100000" type="button" onclick="chooseAmount(100000,this)">★ Rp 100.000</button><button class="amount-btn" data-amount="500000" type="button" onclick="chooseAmount(500000,this)">Rp 500.000</button><button class="amount-btn" data-amount="1000000" type="button" onclick="chooseAmount(1000000,this)">Rp 1.000.000</button><button class="amount-btn" data-amount="2500000" type="button" onclick="chooseAmount(2500000,this)">Rp 2.500.000</button>
-        </div>
-        <label class="field-label" for="custom-amount">Atau masukkan jumlah lain (minimum Rp 10.000)</label><input class="custom-amount" id="custom-amount" inputmode="numeric" type="number" min="10000" step="1000" placeholder="Contoh: 75000" oninput="setCustomAmount()">
-        <label class="field-label">Metode Pembayaran</label>
-        <label class="payment-option selected"><input type="radio" name="payment-method" value="qris" checked><span><strong>QRIS</strong><small>Bayar melalui aplikasi yang mendukung QRIS. Kode pembayaran aktif harus disediakan pengelola.</small></span></label>
-        <label class="payment-option"><input type="radio" name="payment-method" value="va"><span><strong>Transfer Virtual Account</strong><small>Hanya akan diaktifkan jika penyedia pembayaran dan nomor VA sudah diintegrasikan.</small></span></label>
-        <div class="donor-panel"><h4>Data Donatur</h4>
-          <label class="field-label" for="donor-name">Nama lengkap</label><input class="donor-input" id="donor-name" autocomplete="name" placeholder="Nama lengkap">
-          <label class="field-label" for="donor-whatsapp">WhatsApp (opsional)</label><input class="donor-input" id="donor-whatsapp" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
-          <label class="field-label" for="donor-email">Email (opsional)</label><input class="donor-input" id="donor-email" autocomplete="email" type="email" placeholder="nama@email.com">
-        </div>
-        <button class="donate-submit" type="button" onclick="startDonation()">🎁 Donasi Sekarang · <span id="donation-total">Rp 100.000</span></button>
-        <div id="payment-message" class="payment-message" hidden></div>
-      </div>
-      <div>
-        <div class="account-panel"><h3>Donasi yang Aman dan Jelas</h3><p>QRIS harus berupa kode asli dari rekening atau penyedia pembayaran milik penerima donasi. Website ini belum menerima transaksi sampai pengelola memasukkan QRIS valid dan, jika diperlukan, mengintegrasikan konfirmasi pembayaran.</p><p>Jangan mengirim uang ke kode yang tidak jelas identitas penerimanya. Nama penerima harus diperiksa sebelum pembayaran dilakukan.</p><span class="coming-soon">QRIS menunggu data resmi penerima</span></div>
-        <p class="payment-note">Catatan teknis: formulir ini belum mengirim data donatur ke server dan tidak memproses pembayaran. Jangan menampilkan status “berhasil” sebelum pembayaran dikonfirmasi oleh penyedia pembayaran.</p>
-      </div>
-    </div>
+  <section data-content-page="profile" hidden>
+    <h2 class="section-title">Profile</h2>
+    <div class="account-panel" id="profile-guest-panel"><h3>Akun Pengunjung</h3><p>Silakan login atau registrasi untuk melengkapi data Profile.</p><div class="auth-account-actions"><button type="button" id="account-login-btn" onclick="openAuthModal('login')">Login</button><button type="button" id="account-register-btn" onclick="openAuthModal('register')">Registrasi</button></div></div>
+    <div class="account-panel" id="profile-member-panel" hidden><h3>Data Pribadi</h3><label class="field-label" for="profile-full-name">Nama lengkap</label><input class="auth-field" id="profile-full-name" readonly><label class="field-label" for="profile-address">Alamat</label><textarea class="auth-field" id="profile-address" rows="3" placeholder="Lengkapi alamat tempat tinggal"></textarea><label class="field-label" for="profile-whatsapp">Nomor WhatsApp</label><input class="auth-field" id="profile-whatsapp" readonly><label class="field-label" for="profile-email">Email</label><input class="auth-field" id="profile-email" readonly><button class="primary-btn" type="button" onclick="saveProfileAddress()">Simpan Alamat</button><div id="profile-save-message" class="auth-message" hidden></div><button type="button" id="account-logout-btn" onclick="logoutMember()" style="margin-top:22px">Logout</button></div>
   </section>
 
-  <section data-content-page="akun" hidden>
-    <h2 class="section-title">Akun</h2>
-    <div class="account-panel">
-      <h3 id="account-heading">Akun Pengunjung</h3>
-      <p id="account-description">Daftar atau login untuk membuka fitur Komunitas dan UMKM Shop.</p>
-      <div class="auth-account-actions">
-        <button type="button" id="account-login-btn" onclick="openAuthModal('login')">Login</button>
-        <button type="button" id="account-register-btn" onclick="openAuthModal('register')">Registrasi</button>
-        <button type="button" id="account-logout-btn" onclick="logoutMember()" hidden>Logout</button>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">بسم الله الرحمن الرحيم<br>Dakwah Sunnah · Media Sunnah<br><span>Ilmu · Amal · Ukhuwah</span></footer>
+  <footer class="site-footer">بسم الله الرحمن الرحيم<br>Media Sunnah (MS)<br><span>Ilmu · Amal · Ukhuwah</span></footer>
 </main>
 
 <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -393,7 +416,7 @@ body.donation-view .prayer-shell {
   const SUPABASE_URL = "https://puvxqonnoggxrmpbbwlo.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yyI0cxrTdLzh092iYbkz6A_Qs96vpfx";
 
-  const MEMBER_ONLY_PAGES = new Set(["komunitas", "umkm"]);
+  const MEMBER_ONLY_PAGES = new Set();
   let memberSupabase = null;
   let memberSession = null;
   let memberAuthReady = false;
@@ -479,28 +502,21 @@ body.donation-view .prayer-shell {
   }
   function updateMemberAccountUI() {
     const loggedIn = Boolean(memberSession);
-    const heading = document.getElementById("account-heading");
-    const description = document.getElementById("account-description");
-    if (heading) heading.textContent = loggedIn ? "Akun Sudah Login" : "Akun Pengunjung";
-    if (description) description.textContent = loggedIn
-      ? `Login aktif: ${memberSession.user.email}. Kamu dapat mengakses Komunitas dan UMKM Shop.`
-      : "Daftar atau login untuk membuka fitur Komunitas dan UMKM Shop.";
-    const loginBtn = document.getElementById("account-login-btn");
-    const registerBtn = document.getElementById("account-register-btn");
-    const logoutBtn = document.getElementById("account-logout-btn");
-    if (loginBtn) loginBtn.hidden = loggedIn;
-    if (registerBtn) registerBtn.hidden = loggedIn;
-    if (logoutBtn) logoutBtn.hidden = !loggedIn;
-    document.querySelectorAll('[data-member-only="true"]').forEach(item => {
-      const lock = item.querySelector(".member-lock");
-      if (!loggedIn && !lock) {
-        const span = document.createElement("span");
-        span.className = "member-lock";
-        span.textContent = "🔒";
-        item.appendChild(span);
-      } else if (loggedIn && lock) lock.remove();
-    });
+    const guest = document.getElementById("profile-guest-panel"), member = document.getElementById("profile-member-panel");
+    if (guest) guest.hidden = loggedIn; if (member) member.hidden = !loggedIn;
+    const user = memberSession?.user; const meta = user?.user_metadata || {};
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value||"";};
+    set("profile-full-name",meta.full_name); set("profile-whatsapp",meta.nomor_whatsapp); set("profile-email",user?.email);
+    set("profile-address",meta.alamat);
   }
+  async function saveProfileAddress(){
+    const box=document.getElementById("profile-save-message"); if(!memberSession||!memberSupabase)return;
+    const alamat=document.getElementById("profile-address").value.trim(); if(!alamat){box.hidden=false;box.textContent="Silakan isi alamat terlebih dahulu.";return;}
+    const {data,error}=await memberSupabase.auth.updateUser({data:{alamat}}); box.hidden=false;
+    if(error){box.textContent="Alamat belum berhasil disimpan: "+error.message;return;}
+    memberSession={...memberSession,user:data.user}; box.textContent="Alamat berhasil disimpan.";
+  }
+
   async function submitMemberAuth(event) {
     event.preventDefault();
     if (!memberSupabase) {
@@ -527,7 +543,7 @@ body.donation-view .prayer-shell {
         const { error } = await memberSupabase.auth.updateUser({ password });
         if (error) throw error;
         setAuthMessage("Password berhasil diperbarui. Silakan gunakan password baru untuk login berikutnya.");
-        setTimeout(() => { closeAuthModal(); showPage("akun"); }, 1800);
+        setTimeout(() => { closeAuthModal(); showPage("profile"); }, 1800);
       } else if (authMode === "register") {
         const normalizedName = fullName.replace(/\s+/g, " ").trim();
         if (normalizedName.length < 2) {
@@ -569,7 +585,7 @@ body.donation-view .prayer-shell {
           memberSession = data.session;
           updateMemberAccountUI();
           closeAuthModal();
-          showPage("akun");
+          showPage("profile");
         } else {
           setAuthMessage("Registrasi diterima. Silakan periksa email untuk konfirmasi akun, lalu login.");
         }
@@ -579,7 +595,7 @@ body.donation-view .prayer-shell {
         memberSession = data.session;
         updateMemberAccountUI();
         closeAuthModal();
-        showPage("akun");
+        showPage("profile");
       }
     } catch (error) {
       setAuthMessage(error.message || "Terjadi kesalahan saat memproses akun.");
@@ -710,11 +726,23 @@ async function initMemberAuth() {
   function formatDate(zone){return new Intl.DateTimeFormat("id-ID",{timeZone:zone,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()).replace(/^Minggu/,"Ahad");}
   function zoneAbbr(region){if(region?.tzAbbr)return region.tzAbbr;const tz=region?.tz||getLocalTimeZone();if(tz==="Asia/Jakarta")return "WIB";if(tz==="Asia/Makassar")return "WITA";if(tz==="Asia/Jayapura")return "WIT";const parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(new Date());return parts.find(p=>p.type==="timeZoneName")?.value||tz;}
   function regionLabel(region){return region?`${region.name||region.id}${region.province?", "+region.province:""} · ${zoneAbbr(region)}`:getLocalTimeZone();}
-  function updateClock(){const zone=activeRegion?.tz||getLocalTimeZone();document.getElementById("clock").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());document.getElementById("date").textContent=formatDate(zone);document.getElementById("location-label").textContent=`◉ ${regionLabel(activeRegion).toLocaleUpperCase("id-ID")}`;}
+  function updateClock(){const zone=getLocalTimeZone();const clock=document.getElementById("clock");const date=document.getElementById("date");const label=document.getElementById("location-label");if(clock)clock.textContent=new Intl.DateTimeFormat("id-ID",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());if(date)date.textContent=formatDate(zone);if(label)label.textContent=`◉ ${regionLabel(activeRegion).toLocaleUpperCase("id-ID")}`;}
   function normaliseRegions(payload){let list=Array.isArray(payload)?payload:(payload.regions||payload.data||payload.items||[]);if(!Array.isArray(list)&&list&&typeof list==="object")list=Object.values(list);return list.map(r=>r.region?{...r.region,...r}:r).filter(r=>r&&r.id&&String(r.country||"id").toLowerCase()==="id").map(r=>({...r,lat:Number(r.lat??r.latitude),lng:Number(r.lng??r.lon??r.longitude),tz:r.tz||"Asia/Jakarta"}));}
   function haversine(lat1,lon1,lat2,lon2){const rad=x=>x*Math.PI/180;const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
   function nearestRegion(lat,lng){const candidates=prayerRegions.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng));if(!candidates.length)return null;return candidates.reduce((best,r)=>!best||haversine(lat,lng,r.lat,r.lng)<haversine(lat,lng,best.lat,best.lng)?r:best,null);}
-  function fallbackRegionByTimeZone(){const tz=getLocalTimeZone();let target="kota-tangerang-selatan";if(tz==="Asia/Makassar")target="kota-makassar";if(tz==="Asia/Jayapura")target="kota-jayapura";if(tz==="Asia/Jakarta")target="kota-tangerang-selatan";return prayerRegions.find(r=>r.id===target)||prayerRegions.find(r=>String(r.name||"").toLowerCase().includes(tz==="Asia/Makassar"?"makassar":tz==="Asia/Jayapura"?"jayapura":"tangerang selatan"))||prayerRegions[0]||null;}
+  function staticFallbackRegionByTimeZone(){
+    const tz=getLocalTimeZone();
+    if(tz==="Asia/Makassar")return {id:"kota-makassar",name:"Kota Makassar",province:"Sulawesi Selatan",country:"ID",tz:"Asia/Makassar",tzAbbr:"WITA",lat:-5.1477,lng:119.4327};
+    if(tz==="Asia/Jayapura")return {id:"kota-jayapura",name:"Kota Jayapura",province:"Papua",country:"ID",tz:"Asia/Jayapura",tzAbbr:"WIT",lat:-2.5337,lng:140.7181};
+    return {id:"kota-tangerang-selatan",name:"Kota Tangerang Selatan",province:"Banten",country:"ID",tz:"Asia/Jakarta",tzAbbr:"WIB",lat:-6.2886,lng:106.7179};
+  }
+  function fallbackRegionByTimeZone(){
+    const fallback=staticFallbackRegionByTimeZone();
+    return prayerRegions.find(r=>r.id===fallback.id)
+      ||prayerRegions.find(r=>String(r.name||"").toLowerCase().includes(fallback.name.replace("Kota ","").toLowerCase()))
+      ||prayerRegions[0]
+      ||fallback;
+  }
   
 function populateRegionSelect() {
   const select = document.getElementById("region-select");
@@ -830,34 +858,141 @@ function populateRegionSelect() {
   renderSelectOptions(sorted);
 }
 
-  async function initLocationAndPrayer(){const status=document.getElementById("location-status");try{const response=await fetch(REGIONS_URL);if(!response.ok)throw new Error("Daftar wilayah tidak tersedia");const payload=await response.json();prayerRegions=normaliseRegions(payload);if(!prayerRegions.length)throw new Error("Format daftar wilayah tidak dikenali");populateRegionSelect();activeRegion=fallbackRegionByTimeZone();if(activeRegion)document.getElementById("region-select").value=activeRegion.id;updateClock();await loadPrayerTimes();}catch(e){status.textContent="Daftar kota belum dapat dimuat. Jam mengikuti zona waktu perangkat, sedangkan jadwal salat memerlukan pilihan wilayah yang didukung.";activeRegion=null;updateClock();document.getElementById("prayer-date").textContent="Jadwal salat belum dapat dimuat.";document.getElementById("prayer-times").innerHTML="<div class='prayer-item' style='grid-column:1/-1'>Periksa koneksi internet, kemudian muat ulang halaman.</div>";return;}
-    if(navigator.geolocation){status.textContent="Meminta lokasi perangkat untuk memilih wilayah terdekat. Kamu juga dapat memilih kota secara manual.";navigator.geolocation.getCurrentPosition(async pos=>{const r=nearestRegion(pos.coords.latitude,pos.coords.longitude);if(r){activeRegion=r;document.getElementById("region-select").value=r.id;status.textContent="Wilayah terdekat terdeteksi dari lokasi perangkat. Kamu dapat menggantinya secara manual.";updateClock();await loadPrayerTimes();}},()=>{status.textContent="Akses lokasi tidak diberikan. Jam mengikuti zona waktu perangkat; kota salat awal dipilih berdasarkan zona waktu dan dapat kamu ubah manual.";},{enableHighAccuracy:false,timeout:9000,maximumAge:600000});}}
-  async function loadPrayerTimes(){const dateEl=document.getElementById("prayer-date"),timesEl=document.getElementById("prayer-times");if(!activeRegion?.id){dateEl.textContent="Pilih kota untuk memuat jadwal salat.";return;}const zone=activeRegion.tz||getLocalTimeZone();const date=dateForZone(zone);const year=date.slice(0,4);dateEl.textContent=`${formatDate(zone)} · ${zoneAbbr(activeRegion)} · ${activeRegion.name||activeRegion.id}`;timesEl.innerHTML="<div class='prayer-item' style='grid-column:1/-1'>Memuat jadwal salat wilayah...</div>";try{const response=await fetch(`${TIME_API_BASE}${encodeURIComponent(activeRegion.id)}/${year}.json`);if(!response.ok)throw new Error("Jadwal wilayah tidak tersedia");const data=await response.json();const dateIndex=data.fields.indexOf("date");const row=data.days.find(day=>day[dateIndex]===date);if(!row)throw new Error("Tanggal tidak ditemukan");const timeFor=key=>{const i=data.fields.indexOf(key);return i>=0?row[i]:null;};const prayers=[["Subuh","fajr"],["Zuhur","dhuhr"],["Asar","asr"],["Magrib","maghrib"],["Isya","isha"]];timesEl.innerHTML=prayers.map(([label,key])=>{const time=timeFor(key);return time?`<div class="prayer-item"><span>${label}</span><strong>${time}</strong></div>`:"";}).join("")||"<div class='prayer-item' style='grid-column:1/-1'>Data salat untuk tanggal ini tidak tersedia.</div>";}catch(e){timesEl.innerHTML="<div class='prayer-item' style='grid-column:1/-1'>Jadwal salat belum tersedia untuk wilayah atau tanggal ini. Pilih kota lain atau periksa koneksi internet.</div>";}}
+  function getCurrentPositionOnce(options={}) {
+    return new Promise((resolve,reject)=>{
+      if(!("geolocation" in navigator)) {
+        reject(new Error("Browser tidak menyediakan GPS/lokasi."));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve,reject,{
+        enableHighAccuracy:true,
+        timeout:15000,
+        maximumAge:300000,
+        ...options
+      });
+    });
+  }
+
+  async function initLocationAndPrayer(){
+    const status=document.getElementById("location-status");
+    const select=document.getElementById("region-select");
+    const setStatus=message=>{if(status)status.textContent=message;};
+    const year=Number(dateForZone(getLocalTimeZone()).slice(0,4));
+
+    activeRegion=staticFallbackRegionByTimeZone();
+    updateClock();
+    setStatus("Memuat daftar wilayah dan meminta izin lokasi perangkat...");
+
+    try{
+      const response=await fetch(REGIONS_URL,{cache:"no-cache",mode:"cors"});
+      if(!response.ok)throw new Error(`Daftar wilayah gagal dimuat (HTTP ${response.status}).`);
+      const payload=await response.json();
+      prayerRegions=normaliseRegions(payload);
+      if(!prayerRegions.length)throw new Error("Daftar wilayah Kemenag tidak berisi data Indonesia.");
+      if(select)populateRegionSelect();
+    }catch(error){
+      console.warn("Daftar wilayah jadwal salat gagal dimuat:",error);
+      setStatus("Daftar wilayah belum dapat diakses. Jadwal sementara memakai wilayah berdasarkan zona waktu perangkat.");
+      await loadPrayerTimes();
+      return;
+    }
+
+    try{
+      setStatus("Meminta izin GPS. Pilih Izinkan agar jadwal mengikuti lokasi perangkat.");
+      const position=await getCurrentPositionOnce();
+      const nearest=nearestRegion(position.coords.latitude,position.coords.longitude);
+      if(!nearest)throw new Error("Wilayah terdekat tidak ditemukan dari koordinat GPS.");
+      activeRegion=nearest;
+      if(select)select.value=nearest.id;
+      updateClock();
+      setStatus(`Lokasi ditemukan: ${nearest.name}${nearest.province?", "+nearest.province:""}. Jadwal mengikuti wilayah terdekat dari GPS.`);
+    }catch(error){
+      console.warn("GPS tidak tersedia/diizinkan; memakai zona waktu perangkat:",error);
+      activeRegion=fallbackRegionByTimeZone();
+      if(select&&activeRegion)select.value=activeRegion.id;
+      updateClock();
+      const secure=window.isSecureContext;
+      if(!secure){
+        setStatus("GPS memerlukan alamat website HTTPS. Saat ini jadwal memakai wilayah berdasarkan zona waktu perangkat. Buka website Media Sunnah melalui alamat HTTPS untuk mengaktifkan GPS.");
+      }else if(error&&error.code===1){
+        setStatus("Izin lokasi tidak diberikan. Jadwal memakai wilayah berdasarkan zona waktu perangkat.");
+      }else{
+        setStatus("Lokasi GPS tidak berhasil didapat. Jadwal memakai wilayah berdasarkan zona waktu perangkat.");
+      }
+    }
+    await loadPrayerTimes();
+  }
+  async function loadPrayerTimes(){
+    const dateEl=document.getElementById("prayer-date");
+    const timesEl=document.getElementById("prayer-times");
+    if(!dateEl||!timesEl)return;
+    if(!activeRegion?.id){
+      dateEl.textContent="Wilayah jadwal salat belum tersedia.";
+      timesEl.innerHTML="<div class='prayer-item' style='grid-column:1/-1'>Data wilayah belum tersedia.</div>";
+      return;
+    }
+    const zone=activeRegion.tz||getLocalTimeZone();
+    const date=dateForZone(zone);
+    const year=date.slice(0,4);
+    dateEl.textContent=`${formatDate(zone)} · ${zoneAbbr(activeRegion)} · ${activeRegion.name||activeRegion.id}`;
+    timesEl.innerHTML="<div class='prayer-item' style='grid-column:1/-1'>Memuat jadwal resmi Kemenag...</div>";
+    const url=`${TIME_API_BASE}${encodeURIComponent(activeRegion.id)}/${year}.json`;
+    try{
+      const response=await fetch(url,{cache:"no-cache",mode:"cors"});
+      if(!response.ok)throw new Error(`Server jadwal mengembalikan HTTP ${response.status}.`);
+      const data=await response.json();
+      if(!Array.isArray(data.fields)||!Array.isArray(data.days))throw new Error("Format data jadwal tidak sesuai dokumentasi.");
+      if(data.official===false)throw new Error("Data wilayah ini tidak ditandai sebagai jadwal resmi.");
+      const dateIndex=data.fields.indexOf("date");
+      if(dateIndex<0)throw new Error("Kolom tanggal tidak ditemukan pada data jadwal.");
+      const row=data.days.find(day=>day[dateIndex]===date);
+      if(!row)throw new Error(`Tanggal ${date} belum tersedia untuk ${activeRegion.name||activeRegion.id}.`);
+      const valueFor=key=>{const index=data.fields.indexOf(key);return index>=0?row[index]:null;};
+      const prayers=[["Subuh","fajr"],["Zuhur","dhuhr"],["Asar","asr"],["Magrib","maghrib"],["Isya","isha"]];
+      const markup=prayers.map(([label,key])=>{
+        const time=valueFor(key);
+        if(typeof time!=="string"||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return "";
+        return `<div class="prayer-item"><span>${label}</span><strong>${escapeHTML(time)}</strong></div>`;
+      }).join("");
+      if(!markup||prayers.some(([label,key])=>!valueFor(key))){
+        throw new Error("Satu atau lebih waktu salat tidak tersedia pada data wilayah ini.");
+      }
+      timesEl.innerHTML=markup;
+    }catch(error){
+      console.error("Jadwal salat gagal dimuat:",error);
+      const message=String(error?.message||"Periksa koneksi internet.");
+      timesEl.innerHTML=`<div class='prayer-item' style='grid-column:1/-1'>Jadwal resmi Kemenag belum berhasil dimuat. ${escapeHTML(message)} Buka Media Sunnah melalui alamat HTTPS dan coba muat ulang.</div>`;
+    }
+  }
   
-  
+const MEDIA_SUNNAH_PAGES = new Set(["beranda","kajian","blog","kitab","komunitas","umkm","profile"]);
 function showPage(page) {
+  if (!MEDIA_SUNNAH_PAGES.has(page)) page = "beranda";
   if (!requireMemberAccess(page)) return;
+
   document.querySelectorAll("[data-content-page]").forEach(section => {
     section.hidden = section.dataset.contentPage !== page;
   });
-
   document.querySelectorAll(".nav-item[data-page]").forEach(item => {
     const active = item.dataset.page === page;
     item.classList.toggle("active", active);
     item.setAttribute("aria-current", active ? "page" : "false");
   });
 
-  document.body.classList.toggle("compact-view", page !== "beranda");
-  document.body.classList.toggle("donation-view", page === "donasi");
+  const isHome = page === "beranda";
+  document.body.classList.toggle("home-view", isHome);
+  document.body.classList.toggle("compact-view", !isHome);
+  document.body.classList.remove("donation-view");
+  const prayerSection = document.querySelector("[data-prayer-fixed]");
+  const clockSection = document.querySelector(".clock-card");
+  if (prayerSection) prayerSection.hidden = !isHome;
+  if (clockSection) clockSection.hidden = !isHome;
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  try { localStorage.setItem("mediaSunnahLastPage", page); } catch (e) {}
+  try { if (location.hash !== "#" + page) history.replaceState(null, "", "#" + page); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-  
-  const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
+const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
   const KAJIAN_CITY_NAMES = {
     tangsel:"Tangerang Selatan",tangerang:"Kota Tangerang", "kab-tangerang":"Kabupaten Tangerang",jakarta:"DKI Jakarta",depok:"Depok",bekasi:"Bekasi",bogor:"Bogor",bandung:"Bandung",semarang:"Semarang",yogyakarta:"Yogyakarta",surabaya:"Surabaya",malang:"Malang",solo:"Surakarta (Solo)",cirebon:"Cirebon",aceh:"Banda Aceh",medan:"Medan",padang:"Padang",palembang:"Palembang",lampung:"Bandar Lampung",pekanbaru:"Pekanbaru",pontianak:"Pontianak",banjarmasin:"Banjarmasin",balikpapan:"Balikpapan",samarinda:"Samarinda",makassar:"Makassar",mamuju:"Mamuju",manado:"Manado",palu:"Palu",kendari:"Kendari",gorontalo:"Gorontalo",denpasar:"Denpasar",mataram:"Mataram",kupang:"Kupang",ambon:"Ambon",ternate:"Ternate",jayapura:"Jayapura"
   };
@@ -987,12 +1122,13 @@ function showPage(page) {
   async function loadKajianFromSupabase() {
     const target = document.getElementById("kajian-mosque-list");
     if (target) target.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><strong>Memuat jadwal kajian...</strong><p>Mengambil data terbaru dari Media Sunnah.</p></div>';
+    let tahap="jadwal_kajian";
     try {
-      const [jadwal, masjid] = await Promise.all([
-        supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,is_archived,jenis_kajian,poster_url,created_by&status=eq.published&is_archived=eq.false&order=hari.asc"),
-        supabaseGet("masjid?select=id,nama,alamat,wilayah_id,foto_url,maps_url,instagram_url,status&status=eq.aktif")
-      ]);
+      const jadwal = await supabaseGet("jadwal_kajian?select=id,masjid_id,nama_kajian,ustadz,materi,hari,pekan,waktu_mulai,waktu_selesai,waktu_mulai_teks,waktu_selesai_teks,khusus_akhwat,catatan,status,is_archived,jenis_kajian,poster_url,created_by&status=eq.published&is_archived=eq.false&order=hari.asc");
+      const activeCountEl=document.getElementById("kajian-active-count"); if(activeCountEl) activeCountEl.textContent=String(jadwal.length);
 
+      tahap="masjid";
+      const masjid = await supabaseGet("masjid?select=id,nama,alamat,wilayah_id,foto_url,maps_url,instagram_url,status&status=eq.aktif");
       // Muat wilayah masjid beserta seluruh induknya agar masjid yang tersimpan
       // pada level kecamatan tetap bisa difilter berdasarkan kabupaten/kota.
       const wilayahById = new Map();
@@ -1000,6 +1136,7 @@ function showPage(page) {
       for (let tingkat = 0; wilayahIds.length && tingkat < 5; tingkat++) {
         const belumDimuat = wilayahIds.filter(id => !wilayahById.has(id));
         if (!belumDimuat.length) break;
+        tahap="wilayah";
         const batch = await supabaseGet(`wilayah?select=id,nama,jenis,parent_id&id=in.(${belumDimuat.join(",")})`);
         batch.forEach(w => wilayahById.set(String(w.id), w));
         wilayahIds = [...new Set(batch.map(w => w.parent_id).filter(Boolean).map(String))];
@@ -1065,12 +1202,16 @@ function showPage(page) {
         };
       }).filter(Boolean);
       kajianLoadError = "";
+      const activeCountElFinal=document.getElementById("kajian-active-count"); if(activeCountElFinal) activeCountElFinal.textContent=String(daftarMasjidKajian.length);
       renderKajianCards();
+      renderHomeKajianHighlights();
     } catch (error) {
       console.error("Gagal memuat data kajian dari Supabase:", error);
-      kajianLoadError = error && error.message
-        ? `Detail teknis: ${error.message}`
-        : "Terjadi kesalahan yang belum diketahui saat mengambil data dari Supabase.";
+      const activeCountEl=document.getElementById("kajian-active-count"); if(activeCountEl) activeCountEl.textContent="—";
+      const detail=error&&error.message?error.message:"Terjadi kesalahan yang belum diketahui.";
+      kajianLoadError=detail.includes("punya_peran")
+        ? `Supabase menolak izin fungsi database punya_peran saat membaca tabel ${tahap}. Ini masalah izin SQL/RLS pada Supabase, bukan akibat file belum di-commit. Detail: ${detail}`
+        : `Gagal membaca tabel ${tahap}. Detail: ${detail}`;
       if (target) target.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><strong>Data kajian belum dapat dimuat</strong><p>${escapeHTML(kajianLoadError)}</p><p>Silakan kirimkan pesan detail ini kepada pengelola untuk diperiksa.</p></div>`;
     }
   }
@@ -1265,10 +1406,101 @@ function renderKajianCards() {
   function setCustomAmount(){const value=Number(document.getElementById("custom-amount").value);if(value>=10000){donationAmount=Math.floor(value);document.querySelectorAll(".amount-btn").forEach(b=>b.classList.remove("selected"));document.getElementById("donation-total").textContent=rupiah(donationAmount);}else if(!document.getElementById("custom-amount").value){document.getElementById("donation-total").textContent=rupiah(donationAmount);}}
   document.querySelectorAll('input[name="payment-method"]').forEach(input=>input.addEventListener("change",()=>{document.querySelectorAll(".payment-option").forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));}));
   function startDonation(){const msg=document.getElementById("payment-message");msg.hidden=false;const name=document.getElementById("donor-name").value.trim();const method=document.querySelector('input[name="payment-method"]:checked')?.value;if(!Number.isFinite(donationAmount)||donationAmount<10000){msg.textContent="Nominal donasi minimum Rp 10.000.";return;}if(!name){msg.textContent="Silakan isi nama lengkap donatur terlebih dahulu.";document.getElementById("donor-name").focus();return;}if(method==="va"){msg.textContent="Virtual Account belum aktif karena penyedia pembayaran dan nomor VA belum dikonfigurasi. Data tidak dikirim ke server.";return;}if(QRIS_IMAGE_URL){msg.innerHTML="<strong>Periksa penerima sebelum membayar.</strong><br>Nominal pilihan: "+escapeHTML(rupiah(donationAmount))+"<img src=\""+escapeHTML(QRIS_IMAGE_URL)+"\" alt=\"QRIS resmi penerima donasi\"><p>Setelah memindai, pastikan nama penerima sesuai. Konfirmasi pembayaran otomatis belum aktif.</p>";}else{msg.textContent="QRIS belum diaktifkan. Pengelola harus memasukkan gambar atau URL QRIS resmi penerima terlebih dahulu. Tidak ada pembayaran yang diproses dan data formulir tidak dikirim ke server.";}}
+
+  const blogPosts = [
+    {category:"Akhlak & Tazkiyah",title:"Ikhlas dalam Beramal: Pengertian dan Tanda-Tandanya",text:"Ikhlas berkaitan dengan niat seorang hamba dalam beribadah dan melakukan kebaikan. Pelajari cara menjaga niat agar amal tidak bergantung pada pujian manusia.",image:"https://images.unsplash.com/photo-1637721299399-e0d73462abec?auto=format&fit=crop&w=1600&q=85",date:"Artikel pilihan"},
+    {category:"Adab Menuntut Ilmu",title:"Adab Menuntut Ilmu yang Perlu Dijaga",text:"Menuntut ilmu tidak hanya membutuhkan kesungguhan, tetapi juga adab: menghormati guru, bersabar, bertanya dengan baik, dan mengamalkan ilmu.",image:"https://images.unsplash.com/photo-1574545640323-59dc7a2b4a6d?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
+    {category:"Ibadah",title:"Menjaga Shalat Lima Waktu",text:"Shalat lima waktu merupakan kewajiban utama seorang Muslim. Biasakan menjaga waktunya, memperhatikan syarat dan rukunnya, serta berusaha khusyuk.",image:"https://images.unsplash.com/photo-1774191442045-64515a9c61d7?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
+    {category:"Al-Qur'an",title:"Membaca Al-Qur'an dan Merenungkan Maknanya",text:"Luangkan waktu untuk membaca Al-Qur'an, mempelajari maknanya dari penjelasan yang terpercaya, dan berusaha mengamalkannya dalam kehidupan.",image:"https://images.unsplash.com/photo-1637721958581-be9cc2dcc753?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
+    {category:"Akhlak",title:"Menjaga Lisan dari Perkataan yang Tidak Bermanfaat",text:"Menjaga lisan termasuk bagian penting dari akhlak seorang Muslim. Biasakan berkata jujur dan baik, serta menjauhi ghibah dan ucapan yang menyakiti.",image:"https://images.unsplash.com/photo-1761406778100-de0254ec6788?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"}
+  ];
+  const advicePosts = [
+    {title:"Ikhlaskan Niat",text:"Perbaharui niat dalam belajar, beribadah, dan beramal agar semuanya ditujukan untuk mencari ridha Allah."},
+    {title:"Dahulukan Ilmu yang Bermanfaat",text:"Pelajari perkara yang dibutuhkan dalam akidah, ibadah, dan muamalah, lalu berusaha mengamalkannya."},
+    {title:"Jaga Lisan",text:"Biasakan berkata baik, menjauhi ghibah, dan menahan diri dari ucapan yang tidak bermanfaat."},
+    {title:"Bersabar dalam Ketaatan",text:"Teruslah istiqamah dalam kebaikan meskipun dilakukan sedikit demi sedikit."}
+  ];
+  let blogSlideIndex=0;
+  let blogSlideTimer=null;
+
+  function blogTileMarkup(post,index,feature=false){
+    const cls=feature?"blog-mosaic-feature":"blog-mosaic-tile";
+    const heading=feature?"h2":"h3";
+    const action=feature?"showPage('blog')":`setBlogSlide(${index})`;
+    return `<button type="button" class="${cls}" onclick="${action}" aria-label="Tampilkan artikel ${escapeHTML(post.title)}">
+      <img src="${escapeHTML(post.image)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span class="blog-mosaic-copy">
+        <span class="blog-category">${escapeHTML(post.category)}</span>
+        <span class="blog-date">${escapeHTML(post.date)}</span>
+        <${heading}>${escapeHTML(post.title)}</${heading}>
+        ${feature?`<p class="blog-excerpt">${escapeHTML(post.text)}</p>`:""}
+      </span>
+    </button>`;
+  }
+
+  function blogCardMarkup(post){
+    return `<article class="content-card blog-article-card">
+      <a href="#blog" class="blog-article-link" onclick="showPage('blog');return false">
+        <div class="blog-card-image"><img src="${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="blog-card-body">
+          <span class="blog-category">${escapeHTML(post.category)}</span>
+          <h3>${escapeHTML(post.title)}</h3>
+          <p>${escapeHTML(post.text)}</p>
+        </div>
+      </a>
+    </article>`;
+  }
+
+  function renderBlogContent(){
+    const homeList=document.getElementById("home-blog-list");
+    const blogPageList=document.getElementById("blog-page-list");
+    const adviceList=document.getElementById("home-advice-list");
+    if(homeList)homeList.innerHTML=blogPosts.map(blogCardMarkup).join("");
+    if(blogPageList)blogPageList.innerHTML=blogPosts.map(blogCardMarkup).join("");
+    if(adviceList)adviceList.innerHTML=advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join("");
+    showBlogSlide();
+    if(!blogSlideTimer)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
+  }
+
+  function showBlogSlide(){
+    const feature=document.getElementById("home-blog-feature");
+    const side=document.getElementById("home-blog-side");
+    const indicator=document.getElementById("blog-slide-indicator");
+    if(!feature||!side||!blogPosts.length)return;
+    const main=blogPosts[blogSlideIndex];
+    feature.outerHTML=blogTileMarkup(main,blogSlideIndex,true);
+    const refreshedFeature=document.querySelector("#home-blog-slider .blog-mosaic-feature");
+    if(refreshedFeature)refreshedFeature.id="home-blog-feature";
+    side.innerHTML=blogPosts.map((post,index)=>({post,index})).filter(x=>x.index!==blogSlideIndex).map(x=>blogTileMarkup(x.post,x.index,false)).join("");
+    if(indicator)indicator.textContent=`${blogSlideIndex+1} / ${blogPosts.length}`;
+  }
+
+  function setBlogSlide(index){
+    blogSlideIndex=((Number(index)||0)%blogPosts.length+blogPosts.length)%blogPosts.length;
+    showBlogSlide();
+  }
+  function changeBlogSlide(step){setBlogSlide(blogSlideIndex+step);}
+
+  function renderHomeKajianHighlights(){
+    const el=document.getElementById("home-kajian-highlight");
+    if(!el)return;
+    if(!daftarMasjidKajian.length){el.innerHTML='<strong>Belum ada kajian aktif yang dapat ditampilkan.</strong>';return;}
+    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
+  }  renderBlogContent();
+
   initMemberAuth();
   renderPopularRegions();
   loadKajianFromSupabase();
   updateClock();setInterval(updateClock,1000);initLocationAndPrayer();
+  const savedPage=(()=>{
+    const allowed=["beranda","kajian","blog","kitab","komunitas","umkm","profile"];
+    try{
+      const fromHash=location.hash.replace(/^#/,"");
+      const fromStorage=localStorage.getItem("mediaSunnahLastPage");
+      return allowed.includes(fromHash)?fromHash:(allowed.includes(fromStorage)?fromStorage:"beranda");
+    }catch(e){return "beranda";}
+  })();
+  showPage(savedPage);
 </script>
 </body>
 </html>
