@@ -854,9 +854,13 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
         if (!m) return null;
         let w = wilayahById.get(String(m.wilayah_id));
         let kota = "";
+        let kelurahan = "";
         let penelusuranWilayah = w;
         for (let tingkat = 0; penelusuranWilayah && tingkat < 5; tingkat++) {
           const jenis = String(penelusuranWilayah.jenis || "").toLowerCase();
+          if (!kelurahan && /kelurahan|desa/.test(jenis)) {
+            kelurahan = penelusuranWilayah.nama || "";
+          }
           if (/kabupaten|kota/.test(jenis)) {
             kota = kotaKeyFromName(penelusuranWilayah.nama);
             break;
@@ -878,6 +882,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
           originRole: profileByUserId.get(String(j.created_by)) || "",
           kota,
           nama: m.nama,
+          kelurahan,
           alamat: m.alamat || "",
           foto: m.foto_url || "",
           ustadz: j.ustadz || "",
@@ -924,7 +929,7 @@ function renderKajianCards() {
   const hasil = daftarMasjidKajian.filter(m => {
     // Wilayah menjadi filter utama; pencarian masjid hanya mempersempit hasil wilayah itu.
     const cocokWilayah = !selectedKajianCity || m.kota === selectedKajianCity;
-    const teksMasjid = `${m.nama} ${m.alamat} ${m.ustadz} ${m.materi}`.toLocaleLowerCase("id-ID");
+    const teksMasjid = `${m.nama} ${m.kelurahan || ""} ${m.alamat} ${m.ustadz} ${m.materi}`.toLocaleLowerCase("id-ID");
     const cocokPencarian = !kajianMosqueQuery || teksMasjid.includes(kajianMosqueQuery);
     return cocokWilayah && cocokPencarian &&
       (!selectedKajianDay || m.hari === selectedKajianDay) &&
@@ -973,7 +978,7 @@ function renderKajianCards() {
         >
 
         <div class="mosque-card-body">
-          <h3 class="mosque-name">${escapeHTML(m.nama)}</h3>
+          <h3 class="mosque-name">${escapeHTML(m.nama)}${m.kelurahan ? " - " + escapeHTML(m.kelurahan) : ""}</h3>
           ${m.khususAkhwat ? '<p class="mosque-akhwat">KHUSUS AKHWAT</p>' : ""}
 
           <p class="mosque-address">
@@ -1073,7 +1078,7 @@ function renderKajianCards() {
       <div class="kajian-detail-content">
         <h2 id="kajian-detail-title">${escapeHTML(title)}</h2>
         ${m.khususAkhwat?'<p><strong style="color:#fca5a5">KHUSUS AKHWAT</strong></p>':''}
-        <p><span class="kajian-detail-label">Masjid:</span> <strong>${escapeHTML(m.nama)}</strong></p>
+        <p><span class="kajian-detail-label">Masjid:</span> <strong>${escapeHTML(m.nama)}${m.kelurahan ? " - " + escapeHTML(m.kelurahan) : ""}</strong></p>
         <p><span class="kajian-detail-label">Alamat:</span> ${escapeHTML(m.alamat||"Belum dicantumkan")}</p>
         <p><span class="kajian-detail-label">Ustadz:</span> ${escapeHTML(m.ustadz||"Belum dicantumkan")}</p>
         <p><span class="kajian-detail-label">Materi:</span> ${escapeHTML(m.materi||"Belum dicantumkan")}</p>
@@ -1176,7 +1181,7 @@ function renderKajianCards() {
     const el=document.getElementById("home-kajian-highlight");
     if(!el)return;
     if(!daftarMasjidKajian.length){el.innerHTML='<strong>Belum ada kajian aktif yang dapat ditampilkan.</strong>';return;}
-    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
+    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
   }  renderBlogContent();
 
   initMemberAuth();
