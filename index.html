@@ -659,7 +659,7 @@ async function initMemberAuth() {
   }
 
   const MEDIA_SUNNAH_PAGES = new Set(["beranda","kajian","blog","kitab","komunitas","umkm","profile"]);
-function showPage(page) {
+function showPage(page, updateHistory = true) {
   if (!MEDIA_SUNNAH_PAGES.has(page)) page = "beranda";
   if (!requireMemberAccess(page)) return;
 
@@ -680,9 +680,20 @@ function showPage(page) {
   if (clockSection) clockSection.hidden = !isHome;
 
   try { localStorage.setItem("mediaSunnahLastPage", page); } catch (e) {}
-  try { if (location.hash !== "#" + page) history.replaceState(null, "", "#" + page); } catch (e) {}
+  try {
+    if (location.hash !== "#" + page) {
+      if (updateHistory) history.pushState({ mediaSunnahPage: page }, "", "#" + page);
+      else history.replaceState({ mediaSunnahPage: page }, "", "#" + page);
+    }
+  } catch (e) {}
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+// Sinkronkan tombol Back/Forward browser dengan halaman aplikasi.
+window.addEventListener("popstate", () => {
+  const page = String(location.hash || "#beranda").slice(1);
+  showPage(MEDIA_SUNNAH_PAGES.has(page) ? page : "beranda", false);
+});
 const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
   const KAJIAN_CITY_NAMES = {
     tangsel:"Tangerang Selatan",tangerang:"Kota Tangerang", "kab-tangerang":"Kabupaten Tangerang",jakarta:"DKI Jakarta",depok:"Depok",bekasi:"Bekasi",bogor:"Bogor",bandung:"Bandung",semarang:"Semarang",yogyakarta:"Yogyakarta",surabaya:"Surabaya",malang:"Malang",solo:"Surakarta (Solo)",cirebon:"Cirebon",aceh:"Banda Aceh",medan:"Medan",padang:"Padang",palembang:"Palembang",lampung:"Bandar Lampung",pekanbaru:"Pekanbaru",pontianak:"Pontianak",banjarmasin:"Banjarmasin",balikpapan:"Balikpapan",samarinda:"Samarinda",makassar:"Makassar",mamuju:"Mamuju",manado:"Manado",palu:"Palu",kendari:"Kendari",gorontalo:"Gorontalo",denpasar:"Denpasar",mataram:"Mataram",kupang:"Kupang",ambon:"Ambon",ternate:"Ternate",jayapura:"Jayapura"
@@ -1187,64 +1198,6 @@ function renderKajianCards() {
     {title:"Bersabar dalam Ketaatan",text:"Teruslah istiqamah dalam kebaikan meskipun dilakukan sedikit demi sedikit."}
   ];
 
-  function blogTileMarkup(post,index,feature=false){
-    const cls=feature?"blog-mosaic-feature":"blog-mosaic-tile";
-    const heading=feature?"h2":"h3";
-    const action=feature?"showPage('blog')":`setBlogSlide(${index})`;
-    return `<button type="button" class="${cls}" onclick="${action}" aria-label="Tampilkan artikel ${escapeHTML(post.title)}">
-      <img src="${escapeHTML(post.image)}" alt="" loading="lazy" onerror="this.style.display='none'">
-      <span class="blog-mosaic-copy">
-        <span class="blog-category">${escapeHTML(post.category)}</span>
-        <span class="blog-date">${escapeHTML(post.date)}</span>
-        <${heading}>${escapeHTML(post.title)}</${heading}>
-        ${feature?`<p class="blog-excerpt">${escapeHTML(post.text)}</p>`:""}
-      </span>
-    </button>`;
-  }
-
-  function blogCardMarkup(post){
-    return `<article class="content-card blog-article-card">
-      <a href="#blog" class="blog-article-link" onclick="showPage('blog');return false">
-        <div class="blog-card-image"><img src="${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="blog-card-body">
-          <span class="blog-category">${escapeHTML(post.category)}</span>
-          <h3>${escapeHTML(post.title)}</h3>
-          <p>${escapeHTML(post.text)}</p>
-        </div>
-      </a>
-    </article>`;
-  }
-
-  function renderBlogContent(){
-    const homeList=document.getElementById("home-blog-list");
-    const blogPageList=document.getElementById("blog-page-list");
-    const adviceList=document.getElementById("home-advice-list");
-    if(homeList)homeList.innerHTML=blogPosts.map(blogCardMarkup).join("");
-    if(blogPageList)blogPageList.innerHTML=blogPosts.map(blogCardMarkup).join("");
-    if(adviceList)adviceList.innerHTML=advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join("");
-    showBlogSlide();
-    if(!blogSlideTimer)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
-  }
-
-  function showBlogSlide(){
-    const feature=document.getElementById("home-blog-feature");
-    const side=document.getElementById("home-blog-side");
-    const indicator=document.getElementById("blog-slide-indicator");
-    if(!feature||!side||!blogPosts.length)return;
-    const main=blogPosts[blogSlideIndex];
-    feature.outerHTML=blogTileMarkup(main,blogSlideIndex,true);
-    const refreshedFeature=document.querySelector("#home-blog-slider .blog-mosaic-feature");
-    if(refreshedFeature)refreshedFeature.id="home-blog-feature";
-    side.innerHTML=blogPosts.map((post,index)=>({post,index})).filter(x=>x.index!==blogSlideIndex).map(x=>blogTileMarkup(x.post,x.index,false)).join("");
-    if(indicator)indicator.textContent=`${blogSlideIndex+1} / ${blogPosts.length}`;
-  }
-
-  function setBlogSlide(index){
-    blogSlideIndex=((Number(index)||0)%blogPosts.length+blogPosts.length)%blogPosts.length;
-    showBlogSlide();
-  }
-  function changeBlogSlide(step){setBlogSlide(blogSlideIndex+step);}
-
   function renderHomeKajianHighlights(){
     const el=document.getElementById("home-kajian-highlight");
     if(!el)return;
@@ -1265,7 +1218,7 @@ function renderKajianCards() {
       return allowed.includes(fromHash)?fromHash:(allowed.includes(fromStorage)?fromStorage:"beranda");
     }catch(e){return "beranda";}
   })();
-  showPage(savedPage);
+  showPage(savedPage, false);
 </script>
 
 <div id="public-blog-detail" class="modal" aria-hidden="true" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.82);padding:20px;overflow:auto;align-items:center;justify-content:center">
