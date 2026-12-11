@@ -133,7 +133,7 @@
    <section class="view" id="view-jadwal"><div class="eyebrow">Data publikasi</div><h1 class="page-title">Manajemen Kajian</h1><p class="sub">Daftar jadwal kajian yang tersimpan di database.</p><div class="notice" style="margin:0 0 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><b>Asal kajian:</b><span><i class="origin-dot super"></i> Super Admin</span><span><i class="origin-dot contributor"></i> Kontributor</span><span><i class="origin-dot wilayah"></i> Admin Wilayah</span></div><div class="toolbar"><input id="searchJadwal" placeholder="Cari nama kajian, ustadz, materi, atau masjid..."><select id="jadwalViewFilter" class="form-control" style="max-width:190px"><option value="active">Jadwal aktif</option><option value="archived">Arsip</option><option value="all">Semua jadwal</option></select><button class="btn secondary" id="refreshJadwal">Muat ulang</button><button class="btn" id="addJadwalBtn">+ Tambah jadwal</button></div><div class="bulkbar"><span class="muted" id="selectedCount">0 jadwal dipilih</span><button class="btn secondary" id="bulkArchiveBtn" type="button">Arsipkan pilihan</button><button class="btn secondary" id="bulkRestoreBtn" type="button" style="display:none">Pulihkan pilihan</button><button class="btn danger" id="bulkDeleteBtn" type="button">Hapus permanen</button><button class="action-btn" id="clearSelectionBtn" type="button">Batalkan pilihan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Jenis Acara</th><th>Nama Kajian / Kitab</th><th>Nama Masjid</th><th>Asal</th><th>Ustadz</th><th>Hari</th><th>Jenis</th><th>Status</th><th>Aksi <input class="select-all" type="checkbox" id="selectAllJadwal" aria-label="Pilih semua jadwal" title="Pilih semua jadwal" style="margin-left:8px;vertical-align:middle"></th></tr></thead><tbody id="jadwalRows"><tr><td colspan="9" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
    <section class="view" id="view-masjid"><div class="eyebrow">Direktori masjid</div><h1 class="page-title">Manajemen Masjid</h1><p class="sub">Daftar masjid yang terdaftar di Media Sunnah.</p><div class="notice" style="margin:0 0 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><b>Asal data masjid:</b><span><i class="origin-dot super"></i> Super Admin</span><span><i class="origin-dot contributor"></i> Kontributor</span><span><i class="origin-dot wilayah"></i> Admin Wilayah</span></div><div class="toolbar"><input id="searchMasjid" placeholder="Cari nama masjid, kelurahan, atau alamat..."><button class="btn secondary" id="refreshMasjid">Muat ulang</button><button class="btn" id="addMasjidBtn">+ Tambah Masjid</button></div><div class="bulkbar"><span class="muted" id="selectedMasjidCount">0 masjid dipilih</span><button class="btn danger" id="bulkDeleteMasjidBtn" type="button">Hapus pilihan</button><button class="action-btn" id="clearMasjidSelectionBtn" type="button">Batalkan pilihan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama Masjid</th><th>Kelurahan</th><th>Alamat</th><th>Asal</th><th>Maps</th><th>Instagram</th><th>Status</th><th>Aksi <input class="select-all" type="checkbox" id="selectAllMasjid" aria-label="Pilih semua masjid" title="Pilih semua masjid" style="margin-left:8px;vertical-align:middle"></th></tr></thead><tbody id="masjidRows"><tr><td colspan="8" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
    <section class="view" id="view-blog"><div class="eyebrow">Publikasi artikel</div><h1 class="page-title">Management Blog</h1><p class="sub">Tambah, edit, hapus, dan atur artikel yang menjadi highlight di beranda. Artikel highlight harus berstatus Publish.</p><div class="toolbar"><input id="searchBlog" placeholder="Cari judul blog..."><select class="form-control" id="blogViewFilter" style="max-width:170px"><option value="active">Blog aktif</option><option value="archived">Arsip Blog</option><option value="all">Semua Blog</option></select><select class="form-control" id="blogDisplayMode" style="max-width:220px"><option value="latest">Beranda: 5 Terbaru</option><option value="popular">Beranda: 5 Terpopuler</option></select><button class="btn secondary" id="manageBlogCategoriesBtn">Folder Blog</button><button class="btn secondary" id="refreshBlog">Muat ulang</button><button class="btn" id="addBlogBtn">+ Tambah Blog</button></div><div class="bulkbar"><span class="muted" id="selectedBlogCount">0 blog dipilih</span><button class="btn secondary" id="bulkArchiveBlogBtn" type="button">Arsipkan pilihan</button><button class="btn secondary" id="bulkRestoreBlogBtn" type="button" style="display:none">Pulihkan pilihan</button><button class="btn danger" id="bulkDeleteBlogBtn" type="button">Hapus permanen</button><button class="action-btn" id="clearBlogSelectionBtn" type="button">Batalkan pilihan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th class="select-cell"><input class="select-all" type="checkbox" id="selectAllBlog" aria-label="Pilih semua blog" title="Pilih semua blog"></th><th>Judul</th><th>Folder</th><th>Poster</th><th>Dilihat</th><th>Status</th><th>Highlight Beranda</th><th>Aksi</th></tr></thead><tbody id="blogRows"><tr><td colspan="8" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
-<section class="view" id="view-faedah"><div class="eyebrow">Nasihat dan faedah</div><h1 class="page-title">Management Faedah</h1><p class="sub">Kelola kumpulan nasihat/faedah. Beranda nantinya menampilkan 4 faedah dan menggantinya setiap 3 jam secara bergiliran.</p><div class="toolbar"><input id="searchFaedah" placeholder="Cari judul faedah..."><button class="btn secondary" id="refreshFaedah">Muat ulang</button><button class="btn" id="addFaedahBtn">+ Tambah Faedah</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Judul</th><th>Isi</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody id="faedahRows"><tr><td colspan="4" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
+<section class="view" id="view-faedah"><div class="eyebrow">Nasihat dan faedah</div><h1 class="page-title">Management Faedah</h1><p class="sub">Kelola kumpulan nasihat/faedah. Beranda menampilkan maksimal 4 faedah aktif dari database.</p><div class="toolbar"><input id="searchFaedah" placeholder="Cari judul faedah..."><select class="form-control" id="faedahViewFilter" style="max-width:170px"><option value="active">Faedah aktif</option><option value="archived">Arsip Faedah</option><option value="all">Semua Faedah</option></select><button class="btn secondary" id="refreshFaedah">Muat ulang</button><button class="btn" id="addFaedahBtn">+ Tambah Faedah</button></div><div class="bulkbar"><span class="muted" id="selectedFaedahCount">0 faedah dipilih</span><button class="btn secondary" id="bulkArchiveFaedahBtn" type="button">Arsipkan pilihan</button><button class="btn secondary" id="bulkRestoreFaedahBtn" type="button" style="display:none">Pulihkan pilihan</button><button class="btn danger" id="bulkDeleteFaedahBtn" type="button">Hapus permanen</button><button class="action-btn" id="clearFaedahSelectionBtn" type="button">Batalkan pilihan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th class="select-cell"><input class="select-all" type="checkbox" id="selectAllFaedah" aria-label="Pilih semua faedah" title="Pilih semua faedah"></th><th>Judul</th><th>Isi</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody id="faedahRows"><tr><td colspan="5" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
    <section class="view" id="view-poster"><div class="eyebrow">Pusat media</div><h1 class="page-title">Manajemen Poster</h1><p class="sub">Galeri gambar yang sudah digunakan pada berbagai modul Media Sunnah.</p><div id="posterFolderHome" class="poster-folders"><button class="poster-folder" data-poster-folder="masjid"><div class="folder-icon">🕌</div><strong>Poster Masjid</strong><small id="posterCountMasjid">Memuat jumlah gambar…</small></button><button class="poster-folder" data-poster-folder="kajian"><div class="folder-icon">📚</div><strong>Poster Kajian</strong><small id="posterCountKajian">Memuat jumlah gambar…</small></button><button class="poster-folder" data-poster-folder="blog"><div class="folder-icon">📝</div><strong>Poster Blog</strong><small id="posterCountBlog">Memuat jumlah gambar…</small></button></div><div id="posterFolderContent" style="display:none"><button type="button" class="btn secondary poster-back" id="posterBackBtn">← Kembali ke folder</button><h2 id="posterFolderTitle" class="page-title" style="font-size:19px"></h2><p id="posterFolderDescription" class="sub"></p><div class="panel"><div id="posterGallery" class="poster-grid"><div class="empty">Pilih folder untuk melihat gambar.</div></div></div></div></section>
    <section class="view" id="view-wilayah"><div class="eyebrow">Administrasi Indonesia</div><h1 class="page-title">Manajemen Wilayah</h1><p class="sub">Data wilayah Indonesia yang sudah dimasukkan ke database.</p><div class="panel"><div class="cards"><article class="stat"><div class="stat-top">Provinsi</div><div class="stat-num">38</div></article><article class="stat"><div class="stat-top">Kabupaten/Kota</div><div class="stat-num">514</div></article><article class="stat"><div class="stat-top">Kecamatan</div><div class="stat-num">7.285</div></article><article class="stat"><div class="stat-top">Total</div><div class="stat-num">7.837</div></article></div><p class="footer-note">Ringkasan angka berdasarkan proses impor wilayah yang telah diverifikasi. Tabel pengelolaan wilayah akan dibuat pada tahap berikutnya.</p></div></section>
    <section class="view" id="view-pengajuan"><div class="eyebrow">Moderasi</div><h1 class="page-title">Pengajuan Kajian</h1><p class="sub">Pengajuan dari kontributor yang perlu ditinjau.</p><div class="panel empty">Modul pemeriksaan pengajuan akan diaktifkan pada tahap berikutnya.</div></section>
@@ -619,6 +619,7 @@ $('posterBackBtn').addEventListener('click',closePosterFolder);
 
 // MANAGEMENT FAEDAH
 let cachedFaedah=[];
+let selectedFaedahIds=new Set();
 function closeFaedahModal(){$('faedahModal').classList.remove('show')}
 function openFaedahModal(id=null){
  $('faedahForm').reset();$('faedahId').value='';$('faedahFormMessage').classList.add('hidden');
@@ -628,16 +629,47 @@ function openFaedahModal(id=null){
  $('faedahModal').classList.add('show')
 }
 async function loadFaedah(){
- const body=$('faedahRows');body.innerHTML='<tr><td colspan="4" class="empty">Memuat data...</td></tr>';
- const {data,error}=await db.from('faedah').select('id,title,content,created_at').order('created_at',{ascending:false}).limit(2000);
- if(error){body.innerHTML='<tr><td colspan="4" class="empty">Gagal memuat faedah: '+escapeHtml(error.message)+'</td></tr>';return}
- cachedFaedah=data||[];renderFaedah()
+ const body=$('faedahRows');body.innerHTML='<tr><td colspan="5" class="empty">Memuat data...</td></tr>';
+ const {data,error}=await db.from('faedah').select('id,title,content,created_at,is_archived').order('created_at',{ascending:false}).limit(2000);
+ if(error){body.innerHTML='<tr><td colspan="5" class="empty">Gagal memuat faedah: '+escapeHtml(error.message)+'</td></tr>';return}
+ cachedFaedah=data||[];
+ selectedFaedahIds=new Set([...selectedFaedahIds].filter(id=>cachedFaedah.some(r=>Number(r.id)===id)));
+ renderFaedah()
+}
+function updateFaedahBulkControls(){
+ const n=selectedFaedahIds.size;$('selectedFaedahCount').textContent=n+' faedah dipilih';
+ const archived=$('faedahViewFilter').value==='archived';
+ $('bulkArchiveFaedahBtn').style.display=archived?'none':'';$('bulkRestoreFaedahBtn').style.display=archived?'':'none';
+ const visible=[...document.querySelectorAll('[data-faedah-row-select]')];
+ $('selectAllFaedah').checked=visible.length>0&&visible.every(x=>x.checked);
+ $('selectAllFaedah').indeterminate=visible.some(x=>x.checked)&&!visible.every(x=>x.checked)
 }
 function renderFaedah(){
- const q=$('searchFaedah').value.toLowerCase();const rows=cachedFaedah.filter(r=>(r.title||'').toLowerCase().includes(q)||(r.content||'').toLowerCase().includes(q));
- $('faedahRows').innerHTML=rows.length?rows.map(r=>`<tr><td>${escapeHtml(r.title)}</td><td>${escapeHtml((r.content||'').slice(0,180))}${(r.content||'').length>180?'…':''}</td><td>${r.created_at?new Date(r.created_at).toLocaleDateString('id-ID'):'—'}</td><td class="jadwal-actions"><button class="action-btn" data-edit-faedah="${r.id}">Edit</button><button class="action-btn" data-delete-faedah="${r.id}" style="border-color:#7f1d1d;color:#fecaca">Hapus</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Belum ada faedah.</td></tr>';
+ const q=$('searchFaedah').value.toLowerCase(),mode=$('faedahViewFilter').value;
+ const rows=cachedFaedah.filter(r=>(mode==='all'||(mode==='archived'?!!r.is_archived:!r.is_archived))&&((r.title||'').toLowerCase().includes(q)||(r.content||'').toLowerCase().includes(q)));
+ $('faedahRows').innerHTML=rows.length?rows.map(r=>{
+  const checked=selectedFaedahIds.has(Number(r.id))?'checked':'';
+  return `<tr><td class="select-cell"><input class="row-select" type="checkbox" data-faedah-row-select="${r.id}" ${checked} aria-label="Pilih faedah"></td><td>${escapeHtml(r.title)}</td><td>${escapeHtml((r.content||'').slice(0,180))}${(r.content||'').length>180?'…':''}</td><td>${r.created_at?new Date(r.created_at).toLocaleDateString('id-ID'):'—'}</td><td class="jadwal-actions"><button class="action-btn" data-edit-faedah="${r.id}">Edit</button>${r.is_archived?'<button class="action-btn" data-restore-faedah="'+r.id+'">Pulihkan</button>':'<button class="action-btn" data-archive-faedah="'+r.id+'">Arsipkan</button>'}<button class="action-btn" data-delete-faedah="${r.id}" style="border-color:#7f1d1d;color:#fecaca">Hapus</button></td></tr>`
+ }).join(''):'<tr><td colspan="5" class="empty">'+(mode==='archived'?'Belum ada faedah di arsip.':'Belum ada faedah.')+'</td></tr>';
  document.querySelectorAll('[data-edit-faedah]').forEach(b=>b.addEventListener('click',()=>openFaedahModal(Number(b.dataset.editFaedah))));
- document.querySelectorAll('[data-delete-faedah]').forEach(b=>b.addEventListener('click',()=>deleteFaedah(Number(b.dataset.deleteFaedah))))
+ document.querySelectorAll('[data-delete-faedah]').forEach(b=>b.addEventListener('click',()=>deleteFaedah(Number(b.dataset.deleteFaedah))));
+ document.querySelectorAll('[data-archive-faedah]').forEach(b=>b.addEventListener('click',()=>setFaedahArchived([Number(b.dataset.archiveFaedah)],true)));
+ document.querySelectorAll('[data-restore-faedah]').forEach(b=>b.addEventListener('click',()=>setFaedahArchived([Number(b.dataset.restoreFaedah)],false)));
+ document.querySelectorAll('[data-faedah-row-select]').forEach(b=>b.addEventListener('change',()=>{const id=Number(b.dataset.faedahRowSelect);b.checked?selectedFaedahIds.add(id):selectedFaedahIds.delete(id);updateFaedahBulkControls()}));
+ updateFaedahBulkControls()
+}
+async function setFaedahArchived(ids,archived){
+ if(!ids.length)return;const verb=archived?'mengarsipkan':'memulihkan';
+ if(!confirm(`Yakin ${verb} ${ids.length} faedah? ${archived?'Faedah tidak akan tampil di Beranda dan dapat ditemukan di Arsip Faedah.':'Faedah akan ditampilkan kembali sebagai faedah aktif.'}`))return;
+ const {error}=await db.from('faedah').update({is_archived:archived,updated_at:new Date().toISOString()}).in('id',ids);
+ if(error){alert('Gagal '+verb+' faedah: '+error.message);return}
+ ids.forEach(id=>selectedFaedahIds.delete(Number(id)));await loadFaedah()
+}
+async function bulkDeleteFaedah(){
+ const ids=[...selectedFaedahIds];if(!ids.length){alert('Pilih minimal satu faedah terlebih dahulu.');return}
+ if(!confirm(`HAPUS PERMANEN ${ids.length} faedah terpilih? Data tidak dapat dipulihkan.`))return;
+ const {error}=await db.from('faedah').delete().in('id',ids);if(error){alert('Gagal menghapus faedah: '+error.message);return}
+ selectedFaedahIds.clear();await loadFaedah()
 }
 async function deleteFaedah(id){
  const row=cachedFaedah.find(r=>Number(r.id)===id);if(!confirm(`Hapus faedah "${row?.title||''}" secara permanen?`))return;
@@ -646,6 +678,12 @@ async function deleteFaedah(id){
 $('addFaedahBtn').addEventListener('click',()=>openFaedahModal());
 $('closeFaedahModal').addEventListener('click',closeFaedahModal);$('cancelFaedah').addEventListener('click',closeFaedahModal);
 $('refreshFaedah').addEventListener('click',loadFaedah);$('searchFaedah').addEventListener('input',renderFaedah);
+$('faedahViewFilter').addEventListener('change',()=>{selectedFaedahIds.clear();renderFaedah()});
+$('selectAllFaedah').addEventListener('change',e=>{document.querySelectorAll('[data-faedah-row-select]').forEach(b=>{b.checked=e.target.checked;const id=Number(b.dataset.faedahRowSelect);e.target.checked?selectedFaedahIds.add(id):selectedFaedahIds.delete(id)});updateFaedahBulkControls()});
+$('bulkArchiveFaedahBtn').addEventListener('click',()=>setFaedahArchived([...selectedFaedahIds],true));
+$('bulkRestoreFaedahBtn').addEventListener('click',()=>setFaedahArchived([...selectedFaedahIds],false));
+$('bulkDeleteFaedahBtn').addEventListener('click',bulkDeleteFaedah);
+$('clearFaedahSelectionBtn').addEventListener('click',()=>{selectedFaedahIds.clear();renderFaedah()});
 $('faedahForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('saveFaedahBtn');btn.disabled=true;btn.textContent='Menyimpan...';
  const payload={title:$('faedahTitle').value.trim(),content:$('faedahContent').value.trim(),updated_at:new Date().toISOString()};
@@ -656,7 +694,6 @@ $('faedahForm').addEventListener('submit',async e=>{
  if(result.error){const box=$('faedahFormMessage');box.textContent='Gagal menyimpan faedah: '+result.error.message;box.className='notice error';return}
  closeFaedahModal();await loadFaedah()
 });
-
 
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 verifySession();
