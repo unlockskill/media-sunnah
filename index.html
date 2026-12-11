@@ -1171,7 +1171,7 @@ function renderKajianCards() {
     const empty=blogLoadError?`<div class="empty-state">Artikel belum dapat dimuat: ${escapeHTML(blogLoadError)}</div>`:'<div class="empty-state">Belum ada artikel yang berstatus Publish.</div>';
     if(homeList)homeList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
     if(blogPageList)blogPageList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
-    if(adviceList)adviceList.innerHTML=advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join("");
+    if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.slice(0,4).map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Belum ada nasihat dan faedah aktif.</div>';
     blogSlideIndex=0;showBlogSlide();
     if(blogSlideTimer){clearInterval(blogSlideTimer);blogSlideTimer=null;}
     if(blogPosts.length>1)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
@@ -1191,12 +1191,18 @@ function renderKajianCards() {
   function setBlogSlide(index){blogSlideIndex=Number(index)||0;showBlogSlide();}
   function changeBlogSlide(step){blogSlideIndex+=step;showBlogSlide();}
 
-  const advicePosts = [
-    {title:"Ikhlaskan Niat",text:"Perbaharui niat dalam belajar, beribadah, dan beramal agar semuanya ditujukan untuk mencari ridha Allah."},
-    {title:"Dahulukan Ilmu yang Bermanfaat",text:"Pelajari perkara yang dibutuhkan dalam akidah, ibadah, dan muamalah, lalu berusaha mengamalkannya."},
-    {title:"Jaga Lisan",text:"Biasakan berkata baik, menjauhi ghibah, dan menahan diri dari ucapan yang tidak bermanfaat."},
-    {title:"Bersabar dalam Ketaatan",text:"Teruslah istiqamah dalam kebaikan meskipun dilakukan sedikit demi sedikit."}
-  ];
+  let advicePosts = [];
+  async function loadPublicFaedah(){
+    const adviceList=document.getElementById("home-advice-list");
+    if(adviceList)adviceList.innerHTML='<div class="empty-state">Memuat nasihat dan faedah...</div>';
+    try{
+      advicePosts=await supabaseGet("faedah?select=id,title,content,created_at&is_archived=eq.false&order=created_at.desc&limit=4");
+    }catch(error){
+      console.error("Gagal memuat nasihat dan faedah:",error);
+      advicePosts=[];
+    }
+    if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';
+  }
 
   function renderHomeKajianHighlights(){
     const el=document.getElementById("home-kajian-highlight");
@@ -1208,6 +1214,7 @@ function renderKajianCards() {
   initMemberAuth();
   renderPopularRegions();
   loadPublicBlogs();
+  loadPublicFaedah();
   loadKajianFromSupabase();
   updateClock();setInterval(updateClock,1000);
   const savedPage=(()=>{
