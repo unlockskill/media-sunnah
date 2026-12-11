@@ -930,7 +930,7 @@ function renderKajianCards() {
     const teksMasjid = `${m.nama} ${m.kelurahan || ""} ${m.alamat} ${m.ustadz} ${m.materi}`.toLocaleLowerCase("id-ID");
     const cocokPencarian = !kajianMosqueQuery || teksMasjid.includes(kajianMosqueQuery);
     return cocokWilayah && cocokPencarian &&
-      (!selectedKajianDay || m.hari === selectedKajianDay) &&
+      (!selectedKajianDay || String(m.hari || "").split(/\s*,\s*|\s+dan\s+/i).includes(selectedKajianDay)) &&
       (!selectedKajianTime || m.waktu === selectedKajianTime);
   });
 
