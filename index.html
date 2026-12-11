@@ -885,6 +885,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
           ustadz: j.ustadz || "",
           materi: j.materi || j.nama_kajian || "",
           kitab: j.nama_kitab || "",
+          catatan: j.catatan || "",
           pekan: j.pekan || "Semua Pekan",
           hari: j.hari || "",
           waktu: periode || (mulaiTeks ? "Waktu kajian" : ""),
@@ -987,9 +988,9 @@ function renderKajianCards() {
             <strong>${escapeHTML(m.ustadz)}</strong>
           </p>
 
-          <p class="mosque-material">
-            ${escapeHTML(materiBersih)}\n          ${m.kitab ? `<p class="mosque-material">Kitab: ${escapeHTML(m.kitab)}</p>` : ""}
-          </p>
+          <p class="mosque-material">${escapeHTML(materiBersih)}</p>
+          ${m.kitab ? `<p class="mosque-material">Kitab: ${escapeHTML(m.kitab)}</p>` : ""}
+          ${m.catatan ? `<p class="mosque-material">${escapeHTML(m.catatan)}</p>` : ""}
 
           ${
             cocok
@@ -1081,6 +1082,7 @@ function renderKajianCards() {
         <p><span class="kajian-detail-label">Ustadz:</span> ${escapeHTML(m.ustadz||"Belum dicantumkan")}</p>
         <p>${escapeHTML(m.materi||"Belum dicantumkan")}</p>
         ${m.kitab ? `<p><span class="kajian-detail-label">Kitab:</span> ${escapeHTML(m.kitab)}</p>` : ""}
+        ${m.catatan ? `<p><span class="kajian-detail-label">Catatan:</span> ${escapeHTML(m.catatan)}</p>` : ""}
         <p><span class="kajian-detail-label">Hari:</span> ${escapeHTML(m.hari||"Belum ditentukan")}</p>
         <p><span class="kajian-detail-label">Pekan:</span> ${escapeHTML(pekan)}</p>
         <p><span class="kajian-detail-label">Waktu:</span> ${escapeHTML(waktu)}</p>
