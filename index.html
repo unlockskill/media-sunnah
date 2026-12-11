@@ -1104,21 +1104,88 @@ function renderKajianCards() {
   document.querySelectorAll('input[name="payment-method"]').forEach(input=>input.addEventListener("change",()=>{document.querySelectorAll(".payment-option").forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));}));
   function startDonation(){const msg=document.getElementById("payment-message");msg.hidden=false;const name=document.getElementById("donor-name").value.trim();const method=document.querySelector('input[name="payment-method"]:checked')?.value;if(!Number.isFinite(donationAmount)||donationAmount<10000){msg.textContent="Nominal donasi minimum Rp 10.000.";return;}if(!name){msg.textContent="Silakan isi nama lengkap donatur terlebih dahulu.";document.getElementById("donor-name").focus();return;}if(method==="va"){msg.textContent="Virtual Account belum aktif karena penyedia pembayaran dan nomor VA belum dikonfigurasi. Data tidak dikirim ke server.";return;}if(QRIS_IMAGE_URL){msg.innerHTML="<strong>Periksa penerima sebelum membayar.</strong><br>Nominal pilihan: "+escapeHTML(rupiah(donationAmount))+"<img src=\""+escapeHTML(QRIS_IMAGE_URL)+"\" alt=\"QRIS resmi penerima donasi\"><p>Setelah memindai, pastikan nama penerima sesuai. Konfirmasi pembayaran otomatis belum aktif.</p>";}else{msg.textContent="QRIS belum diaktifkan. Pengelola harus memasukkan gambar atau URL QRIS resmi penerima terlebih dahulu. Tidak ada pembayaran yang diproses dan data formulir tidak dikirim ke server.";}}
 
-  const blogPosts = [
-    {category:"Akhlak & Tazkiyah",title:"Ikhlas dalam Beramal: Pengertian dan Tanda-Tandanya",text:"Ikhlas berkaitan dengan niat seorang hamba dalam beribadah dan melakukan kebaikan. Pelajari cara menjaga niat agar amal tidak bergantung pada pujian manusia.",image:"https://images.unsplash.com/photo-1637721299399-e0d73462abec?auto=format&fit=crop&w=1600&q=85",date:"Artikel pilihan"},
-    {category:"Adab Menuntut Ilmu",title:"Adab Menuntut Ilmu yang Perlu Dijaga",text:"Menuntut ilmu tidak hanya membutuhkan kesungguhan, tetapi juga adab: menghormati guru, bersabar, bertanya dengan baik, dan mengamalkan ilmu.",image:"https://images.unsplash.com/photo-1574545640323-59dc7a2b4a6d?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
-    {category:"Ibadah",title:"Menjaga Shalat Lima Waktu",text:"Shalat lima waktu merupakan kewajiban utama seorang Muslim. Biasakan menjaga waktunya, memperhatikan syarat dan rukunnya, serta berusaha khusyuk.",image:"https://images.unsplash.com/photo-1774191442045-64515a9c61d7?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
-    {category:"Al-Qur'an",title:"Membaca Al-Qur'an dan Merenungkan Maknanya",text:"Luangkan waktu untuk membaca Al-Qur'an, mempelajari maknanya dari penjelasan yang terpercaya, dan berusaha mengamalkannya dalam kehidupan.",image:"https://images.unsplash.com/photo-1637721958581-be9cc2dcc753?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"},
-    {category:"Akhlak",title:"Menjaga Lisan dari Perkataan yang Tidak Bermanfaat",text:"Menjaga lisan termasuk bagian penting dari akhlak seorang Muslim. Biasakan berkata jujur dan baik, serta menjauhi ghibah dan ucapan yang menyakiti.",image:"https://images.unsplash.com/photo-1761406778100-de0254ec6788?auto=format&fit=crop&w=1100&q=85",date:"Artikel pilihan"}
-  ];
+  let blogPosts = [];
+  let blogCategoriesById = new Map();
+  let blogSlideIndex=0;
+  let blogSlideTimer=null;
+  let blogLoadError="";
+
+  function blogCategoryName(post){return post.category || blogCategoriesById.get(String(post.category_id)) || "Artikel";}
+  function blogExcerpt(content,max=190){const text=String(content||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();return text.length>max?text.slice(0,max).trim()+"…":text;}
+  function blogDate(value){if(!value)return "Artikel pilihan";const d=new Date(value);return Number.isNaN(d.getTime())?"Artikel pilihan":d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});}
+  function openPublicBlogDetail(id){
+    const post=blogPosts.find(x=>String(x.id)===String(id));if(!post)return;
+    const modal=document.getElementById("public-blog-detail"),content=document.getElementById("public-blog-detail-content");
+    content.innerHTML=`<span class="blog-category">${escapeHTML(blogCategoryName(post))}</span><h1 style="font-size:clamp(24px,4vw,38px);margin:16px 0">${escapeHTML(post.title||"")}</h1>${post.poster_url?`<img src="${escapeHTML(post.poster_url)}" alt="${escapeHTML(post.title||"")}" style="width:100%;max-height:480px;object-fit:contain;border-radius:12px;margin:8px 0 20px">`:""}<div style="white-space:pre-wrap;line-height:1.85;color:#dce3ef">${escapeHTML(post.content||"")}</div>`;
+    modal.style.display="flex";modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  }
+  function closePublicBlogDetail(){const modal=document.getElementById("public-blog-detail");if(modal){modal.style.display="none";modal.setAttribute("aria-hidden","true");}document.body.style.overflow="";}
+  async function loadPublicBlogs(){
+    const homeList=document.getElementById("home-blog-list"),blogPageList=document.getElementById("blog-page-list");
+    [homeList,blogPageList].filter(Boolean).forEach(el=>el.innerHTML='<div class="empty-state">Memuat artikel blog...</div>');
+    try{
+      const [posts,categories]=await Promise.all([
+        supabaseGet("blog_posts?select=id,title,poster_url,content,is_highlight,status,created_at,category_id&status=eq.published&order=created_at.desc&limit=100"),
+        supabaseGet("blog_categories?select=id,name&order=name.asc&limit=500").catch(()=>[])
+      ]);
+      blogCategoriesById=new Map((categories||[]).map(c=>[String(c.id),c.name]));
+      blogPosts=(posts||[]).filter(p=>p.status==="published");
+      blogLoadError="";
+    }catch(error){
+      blogLoadError=error.message||"Gagal memuat artikel.";
+      console.error("Gagal memuat artikel publik:",error);
+      blogPosts=[];
+    }
+    renderBlogContent();
+  }
+
+  function blogTileMarkup(post,index,feature=false){
+    const cls=feature?"blog-mosaic-feature":"blog-mosaic-tile";
+    const heading=feature?"h2":"h3";
+    return `<button type="button" class="${cls}" onclick="openPublicBlogDetail('${String(post.id).replace(/[^0-9a-zA-Z_-]/g,"")}')" aria-label="Buka artikel ${escapeHTML(post.title||"")}">
+      ${post.poster_url?`<img src="${escapeHTML(post.poster_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`:""}
+      <span class="blog-mosaic-copy"><span class="blog-category">${escapeHTML(blogCategoryName(post))}</span><span class="blog-date">${escapeHTML(blogDate(post.created_at))}</span><${heading}>${escapeHTML(post.title||"")}</${heading}>${feature?`<p class="blog-excerpt">${escapeHTML(blogExcerpt(post.content,230))}</p>`:""}</span>
+    </button>`;
+  }
+
+  function blogCardMarkup(post){
+    return `<article class="content-card blog-article-card"><button type="button" class="blog-article-link" onclick="openPublicBlogDetail('${String(post.id).replace(/[^0-9a-zA-Z_-]/g,"")}')" style="width:100%;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer;padding:0">
+      <div class="blog-card-image">${post.poster_url?`<img src="${escapeHTML(post.poster_url)}" alt="${escapeHTML(post.title||"")}" loading="lazy" onerror="this.style.display='none'">`:""}</div>
+      <div class="blog-card-body"><span class="blog-category">${escapeHTML(blogCategoryName(post))}</span><h3>${escapeHTML(post.title||"")}</h3><p>${escapeHTML(blogExcerpt(post.content))}</p></div>
+    </button></article>`;
+  }
+
+  function renderBlogContent(){
+    const homeList=document.getElementById("home-blog-list"),blogPageList=document.getElementById("blog-page-list"),adviceList=document.getElementById("home-advice-list");
+    const empty=blogLoadError?`<div class="empty-state">Artikel belum dapat dimuat: ${escapeHTML(blogLoadError)}</div>`:'<div class="empty-state">Belum ada artikel yang berstatus Publish.</div>';
+    if(homeList)homeList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
+    if(blogPageList)blogPageList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
+    if(adviceList)adviceList.innerHTML=advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join("");
+    blogSlideIndex=0;showBlogSlide();
+    if(blogSlideTimer){clearInterval(blogSlideTimer);blogSlideTimer=null;}
+    if(blogPosts.length>1)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
+  }
+
+  function showBlogSlide(){
+    const feature=document.getElementById("home-blog-feature"),side=document.getElementById("home-blog-side"),indicator=document.getElementById("blog-slide-indicator");
+    if(!feature||!side)return;
+    if(!blogPosts.length){feature.outerHTML=`<div class="blog-mosaic-feature" id="home-blog-feature">${blogLoadError?"Artikel belum dapat dimuat.":"Belum ada artikel pilihan."}</div>`;side.innerHTML="";if(indicator)indicator.textContent="0 / 0";return;}
+    const highlights=blogPosts.filter(p=>p.is_highlight);const slides=highlights.length?highlights:blogPosts;
+    blogSlideIndex=((blogSlideIndex%slides.length)+slides.length)%slides.length;
+    feature.outerHTML=blogTileMarkup(slides[blogSlideIndex],blogSlideIndex,true);
+    const refreshed=document.querySelector("#home-blog-slider .blog-mosaic-feature");if(refreshed)refreshed.id="home-blog-feature";
+    side.innerHTML=slides.map((post,index)=>({post,index})).filter(x=>x.index!==blogSlideIndex).slice(0,4).map(x=>blogTileMarkup(x.post,x.index,false)).join("");
+    if(indicator)indicator.textContent=`${blogSlideIndex+1} / ${slides.length}`;
+  }
+  function setBlogSlide(index){blogSlideIndex=Number(index)||0;showBlogSlide();}
+  function changeBlogSlide(step){blogSlideIndex+=step;showBlogSlide();}
+
   const advicePosts = [
     {title:"Ikhlaskan Niat",text:"Perbaharui niat dalam belajar, beribadah, dan beramal agar semuanya ditujukan untuk mencari ridha Allah."},
     {title:"Dahulukan Ilmu yang Bermanfaat",text:"Pelajari perkara yang dibutuhkan dalam akidah, ibadah, dan muamalah, lalu berusaha mengamalkannya."},
     {title:"Jaga Lisan",text:"Biasakan berkata baik, menjauhi ghibah, dan menahan diri dari ucapan yang tidak bermanfaat."},
     {title:"Bersabar dalam Ketaatan",text:"Teruslah istiqamah dalam kebaikan meskipun dilakukan sedikit demi sedikit."}
   ];
-  let blogSlideIndex=0;
-  let blogSlideTimer=null;
 
   function blogTileMarkup(post,index,feature=false){
     const cls=feature?"blog-mosaic-feature":"blog-mosaic-tile";
@@ -1187,6 +1254,7 @@ function renderKajianCards() {
 
   initMemberAuth();
   renderPopularRegions();
+  loadPublicBlogs();
   loadKajianFromSupabase();
   updateClock();setInterval(updateClock,1000);
   const savedPage=(()=>{
@@ -1199,5 +1267,13 @@ function renderKajianCards() {
   })();
   showPage(savedPage);
 </script>
+
+<div id="public-blog-detail" class="modal" aria-hidden="true" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.82);padding:20px;overflow:auto;align-items:center;justify-content:center">
+  <article style="width:min(900px,100%);max-height:92vh;overflow:auto;background:#111a2c;border:1px solid #34415a;border-radius:18px;padding:20px;color:#f5f0df;position:relative">
+    <button type="button" onclick="closePublicBlogDetail()" aria-label="Tutup artikel" style="position:sticky;top:0;float:right;border:1px solid #46536b;background:#1b2940;color:#fff;border-radius:9px;padding:9px 14px;cursor:pointer">Tutup ✕</button>
+    <div id="public-blog-detail-content"></div>
+  </article>
+</div>
+
 </body>
 </html>
