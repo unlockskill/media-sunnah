@@ -40,6 +40,22 @@
     .mosque-card{cursor:pointer;transition:transform .16s ease,border-color .16s ease}.mosque-card:hover{transform:translateY(-2px);border-color:#7183a3}.mosque-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     .kajian-detail-modal{position:fixed;inset:0;z-index:2500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,16,.86)}.kajian-detail-modal.open{display:flex}.kajian-detail-box{width:min(100%,760px);max-height:92vh;overflow:auto;background:#111a2c;border:1px solid #465675;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}.kajian-detail-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#111a2c;border-bottom:1px solid #34415a}.kajian-detail-head strong{color:var(--gold-light)}.kajian-detail-close{width:38px;height:38px;border:1px solid #465675;border-radius:10px;background:#1c2942;color:#fff;font-size:22px;cursor:pointer}.kajian-detail-poster-wrap{display:flex;justify-content:center;align-items:center;padding:12px;background:#080d1a}.kajian-detail-poster{display:block;width:100%;max-height:72vh;object-fit:contain}.kajian-detail-content{padding:17px}.kajian-detail-content h2{margin:0 0 12px;color:var(--gold-light);font-size:21px;line-height:1.4}.kajian-detail-content p{margin:8px 0;color:#dbe4f2;font-size:14px;line-height:1.65}.kajian-detail-label{color:#9eacc2}.kajian-detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.kajian-detail-actions a{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #465675;border-radius:9px;background:#1c2942;color:var(--gold-light);text-decoration:none;font-size:13px;font-weight:700}
     @media(max-width:520px){.kajian-detail-modal{padding:8px}.kajian-detail-box{max-height:96vh;border-radius:14px}.kajian-detail-poster{max-height:65vh}.kajian-detail-content{padding:14px}}
+    /* Kartu kajian lebih ringkas khusus layar HP; desktop tetap seperti semula. */
+    @media(max-width:649px){
+      #kajian-mosque-list{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+      #kajian-mosque-list .mosque-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch;border-radius:13px}
+      #kajian-mosque-list .mosque-photo{width:112px;height:100%;min-height:150px;max-height:190px;aspect-ratio:auto;object-fit:cover;align-self:stretch}
+      #kajian-mosque-list .mosque-card-body{min-width:0;padding:11px 10px 28px}
+      #kajian-mosque-list .mosque-name{font-size:14px;line-height:1.35;margin-bottom:6px}
+      #kajian-mosque-list .mosque-address{font-size:10px;line-height:1.45;margin-bottom:7px}
+      #kajian-mosque-list .mosque-ustadz{font-size:12px;line-height:1.45;margin-bottom:5px}
+      #kajian-mosque-list .mosque-material{font-size:11px;line-height:1.45;margin-bottom:7px;overflow-wrap:anywhere}
+      #kajian-mosque-list .mosque-week,#kajian-mosque-list .mosque-schedule{font-size:10px;padding:5px 7px;margin-bottom:7px}
+      #kajian-mosque-list .mosque-socials{gap:7px;margin-top:5px}
+      #kajian-mosque-list .mosque-socials a{width:31px;height:31px;font-size:15px}
+      #kajian-mosque-list .mosque-origin-dot{right:9px;bottom:9px}
+    }
+    @media(max-width:360px){#kajian-mosque-list .mosque-card{grid-template-columns:94px minmax(0,1fr)}#kajian-mosque-list .mosque-photo{width:94px;min-height:140px}#kajian-mosque-list .mosque-card-body{padding:9px 8px 25px}}
     .donation-layout{display:grid;grid-template-columns:1fr;gap:15px}.form-card{background:#f8fafc;color:#172033;border-radius:16px;padding:18px;border:1px solid #dbe3ee}.form-card h3{margin:0 0 6px;font-size:20px}.form-card .sub{margin:0 0 20px;color:#64748b;font-size:13px;line-height:1.6}.field-label{display:block;font-weight:700;font-size:13px;margin:17px 0 9px;color:#334155}.amount-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.amount-btn{border:1px solid #dbe3ee;background:white;color:#334155;border-radius:10px;padding:14px 6px;font-weight:700}.amount-btn.selected{background:var(--blue);border-color:var(--blue);color:white}.custom-amount,.donor-input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px;background:white;color:#172033}.payment-option{display:flex;align-items:center;gap:12px;border:1px solid #dbe3ee;background:white;border-radius:12px;padding:14px;margin-top:9px;cursor:pointer}.payment-option.selected{border:2px solid var(--blue);padding:13px}.payment-option input{accent-color:var(--blue)}.payment-option strong{display:block;font-size:14px}.payment-option small{display:block;color:#64748b;font-size:11px;line-height:1.5;margin-top:4px}.donor-panel{border:1px solid #dbe3ee;border-radius:12px;padding:14px;margin-top:18px}.donor-panel h4{margin:0 0 8px}.donor-panel .field-label{margin-top:12px}.donate-submit{margin-top:18px;width:100%;background:var(--blue);color:white;border:0;border-radius:11px;padding:15px;font-size:15px;font-weight:800;box-shadow:0 5px 14px rgba(41,73,172,.18)}.payment-message{margin-top:14px;padding:13px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6}.payment-message img{display:block;max-width:min(100%,280px);height:auto;margin:12px auto;background:white}.payment-note{color:var(--muted);font-size:12px;line-height:1.7}
     .works-panel{display:flex;align-items:flex-start;gap:18px;padding:22px;background:linear-gradient(145deg,#17243a,#101629);border:1px solid #34415a;border-radius:18px}.works-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:14px;background:#263653;font-size:29px}.works-content{min-width:0}.works-content h3{margin:2px 0 9px;color:var(--gold-light);font-size:20px}.works-content p{margin:0 0 18px;color:#cbd5e1;font-size:14px;line-height:1.8}.works-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
     .account-panel{background:var(--panel);border:1px solid #34415a;border-radius:16px;padding:22px}.account-panel h3{margin-top:0;color:var(--gold-light)}.account-panel p{color:var(--muted);line-height:1.7}.site-footer{text-align:center;color:#738198;font-size:12px;margin-top:32px;line-height:1.8;padding-top:20px;border-top:1px solid var(--border)}
@@ -1228,11 +1244,31 @@ function renderKajianCards() {
     if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';
   }
 
+  function openHomeKajianHighlight(id){
+    const target=daftarMasjidKajian.find(x=>String(x.id)===String(id));if(!target)return;
+    showPage("kajian");
+    selectedKajianCity=KAJIAN_CITY_NAMES[target.kota]?target.kota:"";
+    selectedKajianDay="";selectedKajianTime="";kajianMosqueQuery="";kajianSearchSubmitted=true;
+    const city=document.getElementById("kajian-city-select");if(city)city.value=selectedKajianCity;
+    const search=document.getElementById("kajian-mosque-search");if(search)search.value="";
+    document.getElementById("kajian-day-area").hidden=!selectedKajianCity;
+    document.getElementById("kajian-time-area").hidden=!selectedKajianCity;
+    document.querySelectorAll(".day-button,.time-button").forEach(b=>b.classList.remove("selected"));
+    const dayButton=document.querySelector('.day-button[data-day=""]');if(dayButton)dayButton.classList.add("selected");
+    const timeButton=document.querySelector('.time-button[data-time=""]');if(timeButton)timeButton.classList.add("selected");
+    const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=false;
+    renderKajianCards();
+    const targetIndex=kajianDetailResults.findIndex(x=>String(x.id)===String(id));
+    if(targetIndex>=0)openKajianDetail(targetIndex);
+    else{kajianSearchSubmitted=true;kajianDetailResults=[target];if(list)list.innerHTML=`<div class="mosque-card" role="button" tabindex="0" onclick="openKajianDetail(0)"><img class="mosque-photo" src="${escapeHTML(target.poster||target.foto||DEFAULT_KAJIAN_IMAGE)}" alt="Poster kajian"><div class="mosque-card-body"><h3 class="mosque-name">${escapeHTML(target.nama)}</h3><p class="mosque-ustadz">${escapeHTML(target.ustadz||"")}</p><p class="mosque-material">${escapeHTML(target.kitab||target.materi||"")}</p><p class="mosque-schedule">${escapeHTML(target.hari||"")}</p></div></div>`;openKajianDetail(0);}
+    const msg=document.getElementById("kajian-search-message");if(msg)msg.textContent="Sorotan kajian yang dipilih.";
+  }
+
   function renderHomeKajianHighlights(){
     const el=document.getElementById("home-kajian-highlight");
     if(!el)return;
     if(!daftarMasjidKajian.length){el.innerHTML='<strong>Belum ada kajian aktif yang dapat ditampilkan.</strong>';return;}
-    el.innerHTML=daftarMasjidKajian.slice(0,4).map(m=>`<article class="content-card" style="display:flex;align-items:center;gap:12px;padding:10px"><img src="${escapeHTML(m.poster||m.foto||DEFAULT_KAJIAN_IMAGE)}" alt="Poster ${escapeHTML(m.nama)}" loading="lazy" onerror="handleKajianImageError(this)" style="width:76px;height:96px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#17243a"><div style="min-width:0"><h3 style="margin:0 0 6px;font-size:14px">${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></div></article>`).join("");
+    el.innerHTML=daftarMasjidKajian.slice(0,4).map(m=>`<button type="button" class="content-card home-kajian-highlight-card" onclick="openHomeKajianHighlight('${String(m.id).replace(/[^0-9a-zA-Z_-]/g,"")}')" aria-label="Buka poster kajian ${escapeHTML(m.nama)}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px;text-align:left;color:inherit;cursor:pointer"><img src="${escapeHTML(m.poster||m.foto||DEFAULT_KAJIAN_IMAGE)}" alt="Poster ${escapeHTML(m.nama)}" loading="lazy" onerror="handleKajianImageError(this)" style="width:76px;height:96px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#17243a"><div style="min-width:0"><h3 style="margin:0 0 6px;font-size:14px">${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p style="margin:0 0 4px">${escapeHTML(m.ustadz||"Ustadz belum dicantumkan")}</p><p style="margin:0 0 4px">${escapeHTML(m.kitab||m.materi||"Kitab/materi belum dicantumkan")}</p><p style="margin:0">${escapeHTML(m.hari||"Hari belum ditentukan")}</p></div></button>`).join("");
   }  renderBlogContent();
 
   initMemberAuth();
