@@ -146,18 +146,17 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
 
 
   <section data-content-page="beranda">
-    <div class="blog-slider" id="home-blog-slider" aria-label="Artikel Islam pilihan">
+    <div class="blog-slider" id="home-blog-slider" aria-label="Slide 20 artikel blog terbaru atau terpopuler">
       <div class="blog-mosaic">
         <button type="button" class="blog-mosaic-feature" id="home-blog-feature" onclick="showPage('blog')" aria-label="Buka artikel pilihan">Memuat artikel pilihan...</button>
         <div class="blog-mosaic-side" id="home-blog-side"></div>
       </div>
       <div class="blog-slider-controls">
         <button type="button" onclick="changeBlogSlide(-1)" aria-label="Artikel sebelumnya">‹</button>
-        <span id="blog-slide-indicator">1 / 5</span>
+        <span id="blog-slide-indicator">1 / 20</span>
         <button type="button" onclick="changeBlogSlide(1)" aria-label="Artikel berikutnya">›</button>
       </div>
     </div>
-    <h2 class="section-title">Artikel Pilihan</h2><div class="content-card-grid" id="home-blog-list"></div>
     <h2 class="section-title">Nasihat dan Faedah</h2><div class="content-card-grid" id="home-advice-list"></div>
     <h2 class="section-title">Sorotan Kajian</h2><div id="home-kajian-highlight" class="empty-state">Memuat kajian aktif...</div>
   </section>
@@ -1137,6 +1136,7 @@ function renderKajianCards() {
   function startDonation(){const msg=document.getElementById("payment-message");msg.hidden=false;const name=document.getElementById("donor-name").value.trim();const method=document.querySelector('input[name="payment-method"]:checked')?.value;if(!Number.isFinite(donationAmount)||donationAmount<10000){msg.textContent="Nominal donasi minimum Rp 10.000.";return;}if(!name){msg.textContent="Silakan isi nama lengkap donatur terlebih dahulu.";document.getElementById("donor-name").focus();return;}if(method==="va"){msg.textContent="Virtual Account belum aktif karena penyedia pembayaran dan nomor VA belum dikonfigurasi. Data tidak dikirim ke server.";return;}if(QRIS_IMAGE_URL){msg.innerHTML="<strong>Periksa penerima sebelum membayar.</strong><br>Nominal pilihan: "+escapeHTML(rupiah(donationAmount))+"<img src=\""+escapeHTML(QRIS_IMAGE_URL)+"\" alt=\"QRIS resmi penerima donasi\"><p>Setelah memindai, pastikan nama penerima sesuai. Konfirmasi pembayaran otomatis belum aktif.</p>";}else{msg.textContent="QRIS belum diaktifkan. Pengelola harus memasukkan gambar atau URL QRIS resmi penerima terlebih dahulu. Tidak ada pembayaran yang diproses dan data formulir tidak dikirim ke server.";}}
 
   let blogPosts = [];
+  let blogSlidePosts = [];
   let blogCategoriesById = new Map();
   let blogSlideIndex=0;
   let blogSlideTimer=null;
@@ -1156,12 +1156,16 @@ function renderKajianCards() {
     const homeList=document.getElementById("home-blog-list"),blogPageList=document.getElementById("blog-page-list");
     [homeList,blogPageList].filter(Boolean).forEach(el=>el.innerHTML='<div class="empty-state">Memuat artikel blog...</div>');
     try{
-      const [posts,categories]=await Promise.all([
-        supabaseGet("blog_posts?select=id,title,poster_url,content,is_highlight,status,created_at,category_id&status=eq.published&order=created_at.desc&limit=100"),
+      const [setting,allPosts,popularPosts,categories]=await Promise.all([
+        supabaseGet("blog_display_settings?select=display_mode&id=eq.default&limit=1").catch(()=>[]),
+        supabaseGet("blog_posts?select=id,title,poster_url,content,is_highlight,status,created_at,category_id,view_count&status=eq.published&is_archived=eq.false&order=created_at.desc&limit=100"),
+        supabaseGet("blog_posts?select=id,title,poster_url,content,is_highlight,status,created_at,category_id,view_count&status=eq.published&is_archived=eq.false&order=view_count.desc,created_at.desc&limit=20"),
         supabaseGet("blog_categories?select=id,name&order=name.asc&limit=500").catch(()=>[])
       ]);
       blogCategoriesById=new Map((categories||[]).map(c=>[String(c.id),c.name]));
-      blogPosts=(posts||[]).filter(p=>p.status==="published");
+      const displayMode=setting?.[0]?.display_mode||'latest';
+      blogPosts=(allPosts||[]).filter(p=>p.status==="published");
+      blogSlidePosts=(displayMode==='popular'?popularPosts:blogPosts).filter(p=>p.status==="published").slice(0,20);
       blogLoadError="";
     }catch(error){
       blogLoadError=error.message||"Gagal memuat artikel.";
@@ -1190,23 +1194,22 @@ function renderKajianCards() {
   function renderBlogContent(){
     const homeList=document.getElementById("home-blog-list"),blogPageList=document.getElementById("blog-page-list"),adviceList=document.getElementById("home-advice-list");
     const empty=blogLoadError?`<div class="empty-state">Artikel belum dapat dimuat: ${escapeHTML(blogLoadError)}</div>`:'<div class="empty-state">Belum ada artikel yang berstatus Publish.</div>';
-    if(homeList)homeList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
     if(blogPageList)blogPageList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
     if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.slice(0,4).map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Belum ada nasihat dan faedah aktif.</div>';
     blogSlideIndex=0;showBlogSlide();
     if(blogSlideTimer){clearInterval(blogSlideTimer);blogSlideTimer=null;}
-    if(blogPosts.length>1)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
+    if(blogSlidePosts.length>1)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
   }
 
   function showBlogSlide(){
     const feature=document.getElementById("home-blog-feature"),side=document.getElementById("home-blog-side"),indicator=document.getElementById("blog-slide-indicator");
     if(!feature||!side)return;
-    if(!blogPosts.length){feature.outerHTML=`<div class="blog-mosaic-feature" id="home-blog-feature">${blogLoadError?"Artikel belum dapat dimuat.":"Belum ada artikel pilihan."}</div>`;side.innerHTML="";if(indicator)indicator.textContent="0 / 0";return;}
-    const highlights=blogPosts.filter(p=>p.is_highlight);const slides=highlights.length?highlights:blogPosts;
+    if(!blogSlidePosts.length){feature.outerHTML=`<div class="blog-mosaic-feature" id="home-blog-feature">${blogLoadError?"Artikel belum dapat dimuat.":"Belum ada artikel pilihan."}</div>`;side.innerHTML="";if(indicator)indicator.textContent="0 / 0";return;}
+    const slides=blogSlidePosts.slice(0,20);
     blogSlideIndex=((blogSlideIndex%slides.length)+slides.length)%slides.length;
     feature.outerHTML=blogTileMarkup(slides[blogSlideIndex],blogSlideIndex,true);
     const refreshed=document.querySelector("#home-blog-slider .blog-mosaic-feature");if(refreshed)refreshed.id="home-blog-feature";
-    side.innerHTML=slides.map((post,index)=>({post,index})).filter(x=>x.index!==blogSlideIndex).slice(0,4).map(x=>blogTileMarkup(x.post,x.index,false)).join("");
+    side.innerHTML=[1,2,3,4].map(offset=>{const index=(blogSlideIndex+offset)%slides.length;return blogTileMarkup(slides[index],index,false)}).join("");
     if(indicator)indicator.textContent=`${blogSlideIndex+1} / ${slides.length}`;
   }
   function setBlogSlide(index){blogSlideIndex=Number(index)||0;showBlogSlide();}
