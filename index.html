@@ -173,7 +173,7 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
 
   <section data-content-page="kajian" hidden>
     <div class="kajian-active-count"><span id="kajian-active-count">—</span><small>Kajian Aktif</small></div><h2 class="section-title">Jadwal Kajian</h2>
-    <p class="kajian-intro">Temukan jadwal kajian berdasarkan kota, hari, dan waktu. Data yang belum tersedia tidak akan dibuat-buat.</p>
+    <p class="kajian-intro">Pilih wilayah, hari, dan waktu kajian, lalu tekan OK untuk melihat jadwal yang tersedia.</p>
     <div class="kajian-discovery-grid">
       <div>
         <label class="kajian-label" for="kajian-city-select">Pilih Wilayah Kajian</label>
@@ -249,7 +249,7 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
     <div id="kajian-time-area" hidden><h3 class="kajian-label">Pilih Waktu Kajian</h3><div class="time-grid">
       <button class="time-button" data-time="" onclick="selectKajianTime('')">Semua Waktu</button><button class="time-button" data-time="Subuh" onclick="selectKajianTime('Subuh')">Kajian Subuh</button><button class="time-button" data-time="Dhuha" onclick="selectKajianTime('Dhuha')">Kajian Dhuha</button><button class="time-button" data-time="Ba’da Dzuhur" onclick="selectKajianTime('Ba’da Dzuhur')">Ba’da Dzuhur</button><button class="time-button" data-time="Ba’da Ashar" onclick="selectKajianTime('Ba’da Ashar')">Ba’da Ashar</button><button class="time-button" data-time="Ba’da Magrib" onclick="selectKajianTime('Ba’da Magrib')">Ba’da Magrib</button>
     </div></div>
-    <div id="kajian-total" class="kajian-total" hidden></div><div id="kajian-mosque-list"></div>
+    <button type="button" id="kajian-search-submit" class="primary-btn" style="width:100%;margin-top:16px" onclick="submitKajianSearch()">OK · Tampilkan Jadwal</button><div id="kajian-search-message" class="kajian-intro" role="status" style="margin-top:10px">Pilih wilayah, hari, dan waktu terlebih dahulu.</div><div id="kajian-total" class="kajian-total" hidden></div><div id="kajian-mosque-list" hidden></div>
   </section>
 
   <section data-content-page="blog" hidden>
@@ -281,7 +281,7 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
 
   <section data-content-page="profile" hidden>
     <h2 class="section-title">Profile</h2>
-    <div class="account-panel" id="profile-guest-panel"><h3>Akun Pengunjung</h3><p>Silakan login atau registrasi untuk melengkapi data Profile.</p><div class="auth-account-actions"><button type="button" id="account-login-btn" onclick="openAuthModal('login')">Login</button><button type="button" id="account-register-btn" onclick="openAuthModal('register')">Registrasi</button></div></div>
+    <div class="account-panel" id="profile-guest-panel"><p>Silahkan login atau registrasi untuk mengakses fitur lainnya</p><div class="auth-account-actions"><button type="button" id="account-login-btn" onclick="openAuthModal('login')">Login</button><button type="button" id="account-register-btn" onclick="openAuthModal('register')">Registrasi</button></div></div>
     <div class="account-panel" id="profile-member-panel" hidden><h3>Data Pribadi</h3><label class="field-label" for="profile-full-name">Nama lengkap</label><input class="auth-field" id="profile-full-name" readonly><label class="field-label" for="profile-address">Alamat</label><textarea class="auth-field" id="profile-address" rows="3" placeholder="Lengkapi alamat tempat tinggal"></textarea><label class="field-label" for="profile-whatsapp">Nomor WhatsApp</label><input class="auth-field" id="profile-whatsapp" readonly><label class="field-label" for="profile-email">Email</label><input class="auth-field" id="profile-email" readonly><button class="primary-btn" type="button" onclick="saveProfileAddress()">Simpan Alamat</button><div id="profile-save-message" class="auth-message" hidden></div><button type="button" id="account-logout-btn" onclick="logoutMember()" style="margin-top:22px">Logout</button></div>
   </section>
 
@@ -329,6 +329,7 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
   let kajianMosqueQuery = "";
   let selectedKajianDay = "";
   let selectedKajianTime = "";
+  let kajianSearchSubmitted = false;
   let donationAmount = 100000;
 
   // Data kajian sekarang dimuat langsung dari Supabase.
@@ -737,7 +738,10 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     document.getElementById("kajian-day-area").hidden=!city;
     document.getElementById("kajian-time-area").hidden=!city;
     document.querySelectorAll(".day-button,.time-button").forEach(b=>b.classList.remove("selected"));
-    renderKajianCards();
+    kajianSearchSubmitted=false;
+    const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;
+    const total=document.getElementById("kajian-total");if(total)total.hidden=true;
+    const msg=document.getElementById("kajian-search-message");if(msg)msg.textContent="Silakan pilih hari dan waktu, lalu tekan OK.";
   }
 
   function searchKajianMosque(value){
@@ -746,11 +750,27 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
       document.getElementById("kajian-day-area").hidden=false;
       document.getElementById("kajian-time-area").hidden=false;
     }
-    renderKajianCards();
+    kajianSearchSubmitted=false;const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;
   }
 
-  function selectKajianDay(day){selectedKajianDay=day;selectedKajianTime="";document.querySelectorAll(".day-button").forEach(b=>b.classList.toggle("selected",b.dataset.day===day));document.querySelectorAll(".time-button").forEach(b=>b.classList.remove("selected"));renderKajianCards();}
-  function selectKajianTime(time){selectedKajianTime=time;document.querySelectorAll(".time-button").forEach(b=>b.classList.toggle("selected",b.dataset.time===time));renderKajianCards();}
+  function selectKajianDay(day){selectedKajianDay=day;selectedKajianTime="";kajianSearchSubmitted=false;document.querySelectorAll(".day-button").forEach(b=>b.classList.toggle("selected",b.dataset.day===day));document.querySelectorAll(".time-button").forEach(b=>b.classList.remove("selected"));const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;}
+  function selectKajianTime(time){selectedKajianTime=time;kajianSearchSubmitted=false;document.querySelectorAll(".time-button").forEach(b=>b.classList.toggle("selected",b.dataset.time===time));const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;}
+
+  async function submitKajianSearch(){
+    const msg=document.getElementById("kajian-search-message");
+    if(!selectedKajianCity){msg.textContent="Silakan pilih wilayah kajian.";return;}
+    if(!document.querySelector(".day-button.selected")){msg.textContent="Silakan pilih hari kajian.";return;}
+    if(!document.querySelector(".time-button.selected")){msg.textContent="Silakan pilih waktu kajian.";return;}
+    kajianSearchSubmitted=true;
+    const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=false;
+    renderKajianCards();
+    msg.textContent="Hasil pencarian jadwal kajian.";
+    try{
+      const payload={wilayah:selectedKajianCity,hari:selectedKajianDay||"Semua Hari",waktu:selectedKajianTime||"Semua Waktu",kata_kunci:kajianMosqueQuery||null,hasil_count:kajianDetailResults.length};
+      const response=await fetch(`${SUPABASE_URL}/rest/v1/kajian_search_analytics`,{method:"POST",headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(payload)});
+      if(!response.ok)console.warn("Pencatatan pencarian kajian gagal:",await response.text());
+    }catch(error){console.warn("Pencatatan pencarian kajian gagal:",error);}
+  }
   function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
   function kotaKeyFromName(name) {
@@ -928,6 +948,7 @@ let kajianDetailResults = [];
 function renderKajianCards() {
   const wadah = document.getElementById("kajian-mosque-list");
   const totalEl = document.getElementById("kajian-total");
+  if(!kajianSearchSubmitted){if(wadah)wadah.hidden=true;if(totalEl)totalEl.hidden=true;return;}
 
   if (kajianLoadError && !daftarMasjidKajian.length) {
     wadah.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><strong>Data kajian belum dapat dimuat</strong><p>${escapeHTML(kajianLoadError)}</p></div>`;
@@ -1208,7 +1229,7 @@ function renderKajianCards() {
     const el=document.getElementById("home-kajian-highlight");
     if(!el)return;
     if(!daftarMasjidKajian.length){el.innerHTML='<strong>Belum ada kajian aktif yang dapat ditampilkan.</strong>';return;}
-    el.innerHTML=daftarMasjidKajian.slice(0,3).map(m=>`<article class="content-card"><h3>${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.kitab?" · Kitab: "+escapeHTML(m.kitab):""}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></article>`).join("");
+    el.innerHTML=daftarMasjidKajian.slice(0,4).map(m=>`<article class="content-card" style="display:flex;align-items:center;gap:12px;padding:10px"><img src="${escapeHTML(m.poster||m.foto||DEFAULT_KAJIAN_IMAGE)}" alt="Poster ${escapeHTML(m.nama)}" loading="lazy" onerror="handleKajianImageError(this)" style="width:76px;height:96px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#17243a"><div style="min-width:0"><h3 style="margin:0 0 6px;font-size:14px">${escapeHTML(m.nama)}${m.kelurahan?" - "+escapeHTML(m.kelurahan):""}</h3><p>${escapeHTML(m.materi||"Kajian")}${m.ustadz?" · "+escapeHTML(m.ustadz):""} · ${escapeHTML(m.hari||"")}</p></div></article>`).join("");
   }  renderBlogContent();
 
   initMemberAuth();
