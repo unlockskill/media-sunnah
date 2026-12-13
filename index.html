@@ -247,8 +247,16 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
         </select>
       </div>
       <div>
-        <label class="kajian-label" for="kajian-mosque-search">Cari Masjid</label>
-        <input id="kajian-mosque-search" class="kajian-control" type="search" placeholder="Ketik nama masjid..." autocomplete="off" oninput="searchKajianMosque(this.value)">
+        <label class="kajian-label" for="kajian-mosque-search">Nama Masjid</label>
+        <input id="kajian-mosque-search" class="kajian-control" type="search" placeholder="Cari nama masjid..." autocomplete="off" oninput="searchKajianMosque(this.value)">
+      </div>
+      <div>
+        <label class="kajian-label" for="kajian-ustadz-search">Nama Ustadz</label>
+        <input id="kajian-ustadz-search" class="kajian-control" type="search" placeholder="Cari nama ustadz..." autocomplete="off" oninput="searchKajianUstadz(this.value)">
+      </div>
+      <div>
+        <label class="kajian-label" for="kajian-kitab-search">Nama Kitab</label>
+        <input id="kajian-kitab-search" class="kajian-control" type="search" placeholder="Cari nama kitab..." autocomplete="off" oninput="searchKajianKitab(this.value)">
       </div>
     </div>
     <section class="popular-regions" aria-live="polite">
@@ -342,6 +350,8 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
   const QRIS_IMAGE_URL = "";
   let selectedKajianCity = "";
   let kajianMosqueQuery = "";
+  let kajianUstadzQuery = "";
+  let kajianKitabQuery = "";
   let selectedKajianDay = "";
   let selectedKajianTime = "";
   let kajianSearchSubmitted = false;
@@ -352,6 +362,11 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
   let kajianLoadError = "";
   const SUPABASE_URL = "https://puvxqonnoggxrmpbbwlo.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yyI0cxrTdLzh092iYbkz6A_Qs96vpfx";
+  // Logo identitas bersama dari pengaturan Super Admin. Jika belum tersedia, gunakan tanda MS.
+  async function loadSharedMediaSunnahLogo(){
+    try{const r=await fetch(`${SUPABASE_URL}/rest/v1/site_settings?select=value&key=eq.site_logo_url`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Accept:"application/json"}});if(!r.ok)return;const rows=await r.json();const url=rows?.[0]?.value;if(!url)return;document.querySelectorAll(".brand-mark").forEach(el=>{el.innerHTML=`<img src="${escapeHTML(url)}" alt="Media Sunnah" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">`;el.style.background="transparent";el.style.overflow="hidden"});}catch(e){console.warn("Logo Media Sunnah belum dapat dimuat:",e)}
+  }
+  loadSharedMediaSunnahLogo();
 
   const MEMBER_ONLY_PAGES = new Set();
   let memberSupabase = null;
@@ -746,7 +761,10 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     // Saat wilayah diganti, tampilkan kembali semua kartu di wilayah tersebut.
     kajianMosqueQuery="";
     const mosqueSearch=document.getElementById("kajian-mosque-search");
-    if(mosqueSearch)mosqueSearch.value="";
+    const ustadzSearch=document.getElementById("kajian-ustadz-search");
+    const kitabSearch=document.getElementById("kajian-kitab-search");
+    kajianUstadzQuery="";kajianKitabQuery="";
+    if(mosqueSearch)mosqueSearch.value="";if(ustadzSearch)ustadzSearch.value="";if(kitabSearch)kitabSearch.value="";
     const select=document.getElementById("kajian-city-select");
     if(select)select.value=city;
     if(city)savePopularRegionVisit(city);
@@ -759,14 +777,13 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     const msg=document.getElementById("kajian-search-message");if(msg)msg.textContent="Silakan pilih hari dan waktu, lalu tekan OK.";
   }
 
-  function searchKajianMosque(value){
-    kajianMosqueQuery=String(value||"").trim().toLocaleLowerCase("id-ID");
-    if(kajianMosqueQuery){
-      document.getElementById("kajian-day-area").hidden=false;
-      document.getElementById("kajian-time-area").hidden=false;
-    }
+  function refreshKajianTextFilters(){
+    if(kajianMosqueQuery||kajianUstadzQuery||kajianKitabQuery){document.getElementById("kajian-day-area").hidden=false;document.getElementById("kajian-time-area").hidden=false;}
     kajianSearchSubmitted=false;const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;
   }
+  function searchKajianMosque(value){kajianMosqueQuery=String(value||"").trim().toLocaleLowerCase("id-ID");refreshKajianTextFilters()}
+  function searchKajianUstadz(value){kajianUstadzQuery=String(value||"").trim().toLocaleLowerCase("id-ID");refreshKajianTextFilters()}
+  function searchKajianKitab(value){kajianKitabQuery=String(value||"").trim().toLocaleLowerCase("id-ID");refreshKajianTextFilters()}
 
   function selectKajianDay(day){selectedKajianDay=day;selectedKajianTime="";kajianSearchSubmitted=false;document.querySelectorAll(".day-button").forEach(b=>b.classList.toggle("selected",b.dataset.day===day));document.querySelectorAll(".time-button").forEach(b=>b.classList.remove("selected"));const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;}
   function selectKajianTime(time){selectedKajianTime=time;kajianSearchSubmitted=false;document.querySelectorAll(".time-button").forEach(b=>b.classList.toggle("selected",b.dataset.time===time));const list=document.getElementById("kajian-mosque-list");if(list)list.hidden=true;const total=document.getElementById("kajian-total");if(total)total.hidden=true;}
@@ -781,7 +798,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     renderKajianCards();
     msg.textContent="Hasil pencarian jadwal kajian.";
     try{
-      const payload={wilayah:selectedKajianCity,hari:selectedKajianDay||"Semua Hari",waktu:selectedKajianTime||"Semua Waktu",kata_kunci:kajianMosqueQuery||null,hasil_count:kajianDetailResults.length};
+      const payload={wilayah:selectedKajianCity,hari:selectedKajianDay||"Semua Hari",waktu:selectedKajianTime||"Semua Waktu",kata_kunci:[kajianMosqueQuery,kajianUstadzQuery,kajianKitabQuery].filter(Boolean).join(" | ")||null,hasil_count:kajianDetailResults.length};
       const response=await fetch(`${SUPABASE_URL}/rest/v1/kajian_search_analytics`,{method:"POST",headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(payload)});
       if(!response.ok)console.warn("Pencatatan pencarian kajian gagal:",await response.text());
     }catch(error){console.warn("Pencatatan pencarian kajian gagal:",error);}
@@ -975,8 +992,12 @@ function renderKajianCards() {
   const hasil = daftarMasjidKajian.filter(m => {
     // Wilayah menjadi filter utama; pencarian masjid hanya mempersempit hasil wilayah itu.
     const cocokWilayah = !selectedKajianCity || m.kota === selectedKajianCity;
-    const teksMasjid = `${m.nama} ${m.kelurahan || ""} ${m.alamat} ${m.ustadz} ${m.materi}`.toLocaleLowerCase("id-ID");
-    const cocokPencarian = !kajianMosqueQuery || teksMasjid.includes(kajianMosqueQuery);
+    const teksMasjid = `${m.nama} ${m.kelurahan || ""} ${m.alamat}`.toLocaleLowerCase("id-ID");
+    const teksUstadz = String(m.ustadz||"").toLocaleLowerCase("id-ID");
+    const teksKitab = String(m.kitab||"").toLocaleLowerCase("id-ID");
+    const cocokPencarian = (!kajianMosqueQuery || teksMasjid.includes(kajianMosqueQuery)) &&
+      (!kajianUstadzQuery || teksUstadz.includes(kajianUstadzQuery)) &&
+      (!kajianKitabQuery || teksKitab.includes(kajianKitabQuery));
     return cocokWilayah && cocokPencarian &&
       (!selectedKajianDay || String(m.hari || "").split(/\s*,\s*|\s+dan\s+/i).includes(selectedKajianDay)) &&
       (!selectedKajianTime || m.waktu === selectedKajianTime);
@@ -991,8 +1012,8 @@ function renderKajianCards() {
       <div class="empty-state" style="grid-column:1/-1">
         <strong>Data belum tersedia</strong>
         <p>${
-          kajianMosqueQuery
-            ? `Belum ada kartu kajian yang cocok dengan pencarian “${escapeHTML(kajianMosqueQuery)}”.`
+          (kajianMosqueQuery||kajianUstadzQuery||kajianKitabQuery)
+            ? `Belum ada kartu kajian yang cocok dengan filter masjid, ustadz, dan kitab yang diisi.`
             : selectedKajianCity
               ? `Data kajian untuk ${escapeHTML(KAJIAN_CITY_NAMES[selectedKajianCity] || selectedKajianCity)} belum dimasukkan. Data akan ditambahkan setelah jadwal terverifikasi.`
               : "Belum ada jadwal kajian yang berstatus Publish dan terhubung dengan masjid aktif."
