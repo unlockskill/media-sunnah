@@ -173,7 +173,7 @@ body:not(.home-view) .prayer-shell,body:not(.home-view) .clock-card{display:none
         <button type="button" onclick="changeBlogSlide(1)" aria-label="Artikel berikutnya">›</button>
       </div>
     </div>
-    <h2 class="section-title">Nasihat dan Faedah</h2><div class="content-card-grid" id="home-advice-list"></div>
+    <div class="advice-section-head"><div><h2 class="section-title">Nasihat dan Faedah</h2><p class="advice-section-note">Pengingat singkat untuk menemani langkah kita dalam menuntut ilmu dan beramal.</p></div><div class="advice-slider-controls"><button type="button" onclick="changeAdviceSlide(-1)" aria-label="Nasihat sebelumnya">‹</button><span id="advice-slide-indicator">0 / 0</span><button type="button" onclick="changeAdviceSlide(1)" aria-label="Nasihat berikutnya">›</button></div></div><div class="advice-carousel" id="home-advice-list" aria-live="polite"><div class="empty-state">Memuat nasihat dan faedah...</div></div>
     <h2 class="section-title">Sorotan Kajian</h2><div id="home-kajian-highlight" class="empty-state">Memuat kajian aktif...</div>
   </section>
 <section class="clock-card" aria-label="Jam dan lokasi">
@@ -1232,7 +1232,7 @@ function renderKajianCards() {
     const homeList=document.getElementById("home-blog-list"),blogPageList=document.getElementById("blog-page-list"),adviceList=document.getElementById("home-advice-list");
     const empty=blogLoadError?`<div class="empty-state">Artikel belum dapat dimuat: ${escapeHTML(blogLoadError)}</div>`:'<div class="empty-state">Belum ada artikel yang berstatus Publish.</div>';
     if(blogPageList)blogPageList.innerHTML=blogPosts.length?blogPosts.map(blogCardMarkup).join(""):empty;
-    if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.slice(0,4).map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Belum ada nasihat dan faedah aktif.</div>';
+    renderHomeAdviceCarousel();
     blogSlideIndex=0;showBlogSlide();
     if(blogSlideTimer){clearInterval(blogSlideTimer);blogSlideTimer=null;}
     if(blogSlidePosts.length>1)blogSlideTimer=setInterval(()=>changeBlogSlide(1),6500);
@@ -1253,18 +1253,42 @@ function renderKajianCards() {
   function changeBlogSlide(step){blogSlideIndex+=step;showBlogSlide();}
 
   let advicePosts = [];
+  let adviceSlideIndex = 0;
+  let adviceSlideTimer = null;
+  function renderHomeAdviceCarousel(){
+    const adviceList=document.getElementById("home-advice-list"),indicator=document.getElementById("advice-slide-indicator");
+    if(!adviceList)return;
+    if(!advicePosts.length){adviceList.innerHTML='<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';if(indicator)indicator.textContent="0 / 0";if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}return;}
+    adviceSlideIndex=((adviceSlideIndex%advicePosts.length)+advicePosts.length)%advicePosts.length;
+    adviceList.innerHTML=advicePosts.map((x,i)=>`<article class="content-card advice-card"><span class="advice-card-number">NASIHAT ${String(i+1).padStart(2,"0")} / ${advicePosts.length}</span><h3>${escapeHTML(x.title||"Nasihat dan Faedah")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join("");
+    const activeCard=adviceList.children[adviceSlideIndex];if(activeCard)adviceList.scrollTo({left:activeCard.offsetLeft-adviceList.offsetLeft,behavior:"smooth"});
+    if(indicator)indicator.textContent=`${adviceSlideIndex+1} / ${advicePosts.length}`;
+    if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}
+    if(advicePosts.length>1)adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);
+  }
+  function changeAdviceSlide(step){
+    if(!advicePosts.length)return;
+    adviceSlideIndex=(adviceSlideIndex+step+advicePosts.length)%advicePosts.length;
+    const adviceList=document.getElementById("home-advice-list"),indicator=document.getElementById("advice-slide-indicator");
+    const activeCard=adviceList?.children[adviceSlideIndex];if(activeCard)adviceList.scrollTo({left:activeCard.offsetLeft-adviceList.offsetLeft,behavior:"smooth"});
+    if(indicator)indicator.textContent=`${adviceSlideIndex+1} / ${advicePosts.length}`;
+    if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);}
+  }
   async function loadPublicFaedah(){
     const adviceList=document.getElementById("home-advice-list");
-    if(adviceList)adviceList.innerHTML='<div class="empty-state">Memuat nasihat dan faedah...</div>';
+    if(adviceList)adviceList.innerHTML='<div class="empty-state">Memuat seluruh nasihat dan faedah...</div>';
     try{
-      advicePosts=await supabaseGet("faedah?select=id,title,content,created_at&is_archived=eq.false&order=created_at.desc&limit=4");
+      // Ambil seluruh faedah aktif, bukan hanya empat terbaru.
+      advicePosts=await supabaseGet("faedah?select=id,title,content,created_at&is_archived=eq.false&order=created_at.desc&limit=1000");
     }catch(error){
       console.error("Gagal memuat nasihat dan faedah:",error);
       advicePosts=[];
     }
-    if(adviceList)adviceList.innerHTML=advicePosts.length?advicePosts.map(x=>`<article class="content-card advice-card"><h3>${escapeHTML(x.title||"")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join(""):'<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';
+    adviceSlideIndex=0;renderHomeAdviceCarousel();
   }
 
+  document.getElementById("home-advice-list")?.addEventListener("mouseenter",()=>{if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}});
+  document.getElementById("home-advice-list")?.addEventListener("mouseleave",()=>{if(advicePosts.length>1&&!adviceSlideTimer)adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);});
   function openHomeKajianHighlight(id){
     const target=daftarMasjidKajian.find(x=>String(x.id)===String(id));if(!target)return;
     showPage("kajian");
