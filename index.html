@@ -128,7 +128,21 @@ body.compact-view [data-content-page="beranda"] {
 .blog-card-body{padding:14px}
 .blog-card-body h3{margin:9px 0 8px;color:var(--gold-light);font-size:17px;line-height:1.35}
 .blog-card-body p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.65}
-.advice-card{padding:16px}
+/* Nasihat dan Faedah: empat kartu sejajar, berganti per kelompok */
+.advice-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:22px 0 12px}
+.advice-section-head .section-title{margin:0 0 6px}
+.advice-section-note{margin:0;color:#aebbd0;font-size:13px;line-height:1.5}
+.advice-slider-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.advice-slider-controls button{width:36px;height:36px;border:1px solid #465675;background:#17233b;color:#f1dca3;border-radius:9px;font-size:22px;cursor:pointer}
+.advice-slider-controls span{min-width:74px;text-align:center;color:#dbe4f1;font-size:12px;font-weight:700}
+.advice-carousel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.advice-card{padding:17px;min-width:0;min-height:190px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(145deg,#172238,#111a2b);border:1px solid #2d3b54;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.13);animation:adviceCardIn .35s ease both}
+.advice-card-number{display:inline-flex;align-self:flex-start;color:#d8bd78;background:rgba(216,189,120,.10);border:1px solid rgba(216,189,120,.24);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.06em}
+.advice-card h3{font-size:15px;line-height:1.35;margin:0;color:#f0d99b}
+.advice-card p{font-size:12.5px;line-height:1.65;margin:0;color:#d0d9e7;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes adviceCardIn{from{opacity:.35;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:900px){.advice-carousel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.advice-section-head{align-items:flex-start;flex-direction:column}.advice-carousel{grid-template-columns:1fr 1fr;gap:9px}.advice-card{padding:12px;min-height:180px}.advice-card h3{font-size:13px}.advice-card p{font-size:11.5px;-webkit-line-clamp:5}.advice-slider-controls{align-self:flex-end}}
 .kajian-active-count{display:flex;align-items:baseline;gap:10px;padding:14px 17px;background:#17243a;border:1px solid var(--gold);border-radius:12px;margin-bottom:16px}
 .kajian-active-count span{font-size:34px;font-weight:900;color:var(--gold-light)}
 .kajian-active-count small{font-size:14px;color:#cbd5e1;font-weight:700}
@@ -1258,21 +1272,32 @@ function renderKajianCards() {
   function renderHomeAdviceCarousel(){
     const adviceList=document.getElementById("home-advice-list"),indicator=document.getElementById("advice-slide-indicator");
     if(!adviceList)return;
-    if(!advicePosts.length){adviceList.innerHTML='<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';if(indicator)indicator.textContent="0 / 0";if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}return;}
-    adviceSlideIndex=((adviceSlideIndex%advicePosts.length)+advicePosts.length)%advicePosts.length;
-    adviceList.innerHTML=advicePosts.map((x,i)=>`<article class="content-card advice-card"><span class="advice-card-number">NASIHAT ${String(i+1).padStart(2,"0")} / ${advicePosts.length}</span><h3>${escapeHTML(x.title||"Nasihat dan Faedah")}</h3><p>${escapeHTML(x.content||"")}</p></article>`).join("");
-    const activeCard=adviceList.children[adviceSlideIndex];if(activeCard)adviceList.scrollTo({left:activeCard.offsetLeft-adviceList.offsetLeft,behavior:"smooth"});
-    if(indicator)indicator.textContent=`${adviceSlideIndex+1} / ${advicePosts.length}`;
+    if(!advicePosts.length){
+      adviceList.innerHTML='<div class="empty-state">Nasihat dan faedah belum tersedia.</div>';
+      if(indicator)indicator.textContent="0 / 0";
+      if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}
+      return;
+    }
+    const total=advicePosts.length;
+    const start=(Math.floor(adviceSlideIndex/4)*4)%total;
+    const visible=Array.from({length:Math.min(4,total)},(_,offset)=>advicePosts[(start+offset)%total]);
+    adviceList.innerHTML=visible.map((x,i)=>{
+      const number=((start+i)%total)+1;
+      return `<article class="content-card advice-card"><span class="advice-card-number">NASIHAT ${String(number).padStart(2,"0")} / ${total}</span><h3>${escapeHTML(x.title||"Nasihat dan Faedah")}</h3><p>${escapeHTML(x.content||"")}</p></article>`;
+    }).join("");
+    const end=Math.min(start+visible.length,total);
+    if(indicator)indicator.textContent=`${start+1}–${end} / ${total}`;
     if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}
-    if(advicePosts.length>1)adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);
+    if(total>4)adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),6000);
   }
   function changeAdviceSlide(step){
     if(!advicePosts.length)return;
-    adviceSlideIndex=(adviceSlideIndex+step+advicePosts.length)%advicePosts.length;
-    const adviceList=document.getElementById("home-advice-list"),indicator=document.getElementById("advice-slide-indicator");
-    const activeCard=adviceList?.children[adviceSlideIndex];if(activeCard)adviceList.scrollTo({left:activeCard.offsetLeft-adviceList.offsetLeft,behavior:"smooth"});
-    if(indicator)indicator.textContent=`${adviceSlideIndex+1} / ${advicePosts.length}`;
-    if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);}
+    const total=advicePosts.length;
+    const groups=Math.ceil(total/4);
+    let group=Math.floor(adviceSlideIndex/4);
+    group=(group+step+groups)%groups;
+    adviceSlideIndex=group*4;
+    renderHomeAdviceCarousel();
   }
   async function loadPublicFaedah(){
     const adviceList=document.getElementById("home-advice-list");
@@ -1287,8 +1312,6 @@ function renderKajianCards() {
     adviceSlideIndex=0;renderHomeAdviceCarousel();
   }
 
-  document.getElementById("home-advice-list")?.addEventListener("mouseenter",()=>{if(adviceSlideTimer){clearInterval(adviceSlideTimer);adviceSlideTimer=null;}});
-  document.getElementById("home-advice-list")?.addEventListener("mouseleave",()=>{if(advicePosts.length>1&&!adviceSlideTimer)adviceSlideTimer=setInterval(()=>changeAdviceSlide(1),5000);});
   function openHomeKajianHighlight(id){
     const target=daftarMasjidKajian.find(x=>String(x.id)===String(id));if(!target)return;
     showPage("kajian");
