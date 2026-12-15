@@ -844,6 +844,33 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
     return String(value).slice(0, 5).replace(":", ".");
   }
 
+  // Kelompok waktu kajian: mengenali keterangan teks dari Super Admin
+  // maupun jam angka (misalnya 09.30 atau 09:30).
+  function classifyKajianTime(...values) {
+    const raw = values.filter(Boolean).join(" ");
+    const text = raw.toLocaleLowerCase("id-ID")
+      .replace(/[’‘`]/g, "'")
+      .replace(/\s+/g, " ");
+    if (/subuh|fajar/.test(text)) return "Subuh";
+    if (/dhuha/.test(text)) return "Dhuha";
+    if (/dzuhur|zuhur|dhuhur/.test(text)) return "Ba’da Dzuhur";
+    if (/ashar|asar/.test(text)) return "Ba’da Ashar";
+    if (/maghrib|magrib/.test(text)) return "Ba’da Magrib";
+
+    // Ambil jam pertama jika berupa angka. Titik dan titik dua sama-sama diterima.
+    const match = raw.match(/(?:^|[^0-9])(\d{1,2})[.:](\d{2})(?!\d)/);
+    if (!match) return "";
+    const hour = Number(match[1]), minute = Number(match[2]);
+    if (hour > 23 || minute > 59) return "";
+    const minutes = hour * 60 + minute;
+    if (minutes >= 5 * 60 && minutes <= 6 * 60) return "Subuh";
+    if (minutes >= 7 * 60 && minutes <= 11 * 60) return "Dhuha";
+    if (minutes >= 12 * 60 && minutes <= 14 * 60 + 30) return "Ba’da Dzuhur";
+    if (minutes >= 15 * 60 && minutes <= 17 * 60) return "Ba’da Ashar";
+    if (minutes >= 18 * 60 && minutes <= 20 * 60) return "Ba’da Magrib";
+    return "";
+  }
+
   async function supabaseGet(path) {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       method: "GET",
@@ -966,6 +993,7 @@ const POPULAR_REGION_KEY = "dakwahSunnahKajianRegionCounts";
           pekan: j.pekan || "Semua Pekan",
           hari: j.hari || "",
           waktu: periode || (mulaiTeks ? "Waktu kajian" : ""),
+          kategoriWaktu: classifyKajianTime(waktuAsli, mulaiTeks, selesaiTeks, periode),
           jam,
           maps: m.maps_url || "",
           instagram: m.instagram_url || "",
@@ -1014,7 +1042,7 @@ function renderKajianCards() {
       (!kajianKitabQuery || teksKitab.includes(kajianKitabQuery));
     return cocokWilayah && cocokPencarian &&
       (!selectedKajianDay || String(m.hari || "").split(/\s*,\s*|\s+dan\s+/i).includes(selectedKajianDay)) &&
-      (!selectedKajianTime || m.waktu === selectedKajianTime);
+      (!selectedKajianTime || m.kategoriWaktu === selectedKajianTime);
   });
 
   kajianDetailResults = hasil;
